@@ -1,0 +1,3965 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1021">
+<title>아르카나 리딩 룸</title>
+<style>
+/* ==========================================================================
+   아르카나 리딩 룸 — 시각 선언 (own-look)
+   이 페이지가 무엇이어야 하는가: 벨벳 타로 살롱의 테이블 위, 금박 아르카나 덱.
+
+   후보 1 — 자정 빛 벨벳이 깔린 타로 테이블 위, 금박을 입힌 아르카나 카드 덱.
+   후보 2 — 놋쇠로 두른 골동품 천문의(astrolabe) 함, 뚜껑 안쪽에 별자리 판을 새김.
+   후보 3 — 진남색 옻칠 보석함 속 미드나이트 실크, 서랍마다 금빛 메달.
+
+   고른 것: ① 벨벳 타로 테이블 위의 금박 아르카나 덱 —
+   손님이 리딩을 받으러 앉는 '순간의 공간' 그 자체다.
+   바닥색: 딥 미드나잇 네이비 벨벳 #0b1021 ~ #141d38, 중앙 위쪽에 은은한
+   방사형 비네트(촛불 스포트라이트)와 아주 작은 금가루 별.
+   앉히는 법: 모든 것은 벨벳 위에 '놓인다' — 상아빛 크림 텍스트(#f6efd9),
+   금박(#d4af57 · #f3d991 · #9a762b) 이중 테두리의 카드·패널,
+   로마숫자와 영문명은 Bodoni Moda의 각인처럼, 제목과 카드명은
+   Hahmlet 금박 활자로. 역방향만은 차가운 달빛 실버-블루(#a9c0df)로 표시한다.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: dark;
+  --navy-0: #060a15;
+  --navy-1: #0b1021;
+  --navy-2: #101830;
+  --navy-3: #141d38;
+  --navy-4: #1b2748;
+  --gold: #d4af57;
+  --gold-hi: #f3d991;
+  --gold-lo: #9a762b;
+  --gold-line: rgba(212, 175, 87, .30);
+  --gold-line-strong: rgba(212, 175, 87, .60);
+  --gold-soft: rgba(212, 175, 87, .12);
+  --cream: #f6efd9;
+  --sub: #c9bfa3;
+  --quiet: #ab9f84;
+  --rev: #a9c0df;
+  --rev-line: rgba(169, 192, 223, .55);
+  --rose: #e4a79b;
+  --elem-fire: #e39a5c;
+  --elem-water: #7fb2de;
+  --elem-air: #e8ddb6;
+  --elem-earth: #a8bc7e;
+  --panel: rgba(17, 25, 50, .78);
+  --panel-solid: #111a34;
+  --radius: 18px;
+  --serif: Hahmlet, Georgia, "Times New Roman", serif;
+  --sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --latin: "Bodoni Moda", Didot, Georgia, serif;
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--navy-1);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.68;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 680px at 50% -8%, rgba(60, 88, 156, .44), rgba(20, 29, 56, 0) 62%),
+    radial-gradient(900px 620px at 50% 112%, rgba(40, 60, 120, .36), rgba(20, 29, 56, 0) 66%),
+    linear-gradient(180deg, #0b1021 0%, #0d1428 46%, #0a0f1f 100%);
+}
+
+/* 금가루 별 — 벨벳 위에 아주 옅게 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 14%, rgba(243, 217, 145, .7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 32%, rgba(243, 217, 145, .5) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 84% 9%, rgba(243, 217, 145, .65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 24%, rgba(246, 239, 217, .45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 94% 42%, rgba(243, 217, 145, .5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 58%, rgba(246, 239, 217, .4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgba(243, 217, 145, .55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 14% 86%, rgba(243, 217, 145, .45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 60% 92%, rgba(246, 239, 217, .35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 6%, rgba(243, 217, 145, .5) 50%, transparent 51%);
+}
+
+::selection { background: rgba(212, 175, 87, .35); color: #fff; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- 앱 뼈대 ---------- */
+.app {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 4vw, 32px) calc(36px + env(safe-area-inset-bottom));
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) 0 14px;
+  border-bottom: 1px solid var(--gold-line);
+  margin-bottom: clamp(18px, 4vw, 34px);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 30px; height: 30px;
+  flex: 0 0 auto;
+  color: var(--gold);
+}
+
+.topbar-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .02em;
+  color: var(--gold-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(212, 175, 87, .07);
+  color: var(--gold-hi);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .12s ease;
+}
+.icon-btn:hover { background: rgba(212, 175, 87, .16); border-color: var(--gold-line-strong); }
+.icon-btn:active { transform: scale(.97); }
+.icon-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.main { min-width: 0; }
+.view { animation: viewIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 공통 활자 ---------- */
+.hero { text-align: center; padding: clamp(4px, 1.6vw, 16px) 0 clamp(20px, 4vw, 34px); }
+.hero-orn { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); margin-bottom: 10px; }
+.hero-orn .orn-line { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.hero-orn .orn-line:last-child { transform: scaleX(-1); }
+.hero-orn svg { width: 22px; height: 22px; }
+
+.hero-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(30px, 7.4vw, 54px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--gold-hi);
+  background: linear-gradient(180deg, #fbf0c9 0%, #f3d991 34%, #d4af57 66%, #9a762b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+  padding-bottom: 2px;
+}
+
+.hero-sub {
+  margin: 0 0 10px;
+  font-family: var(--latin);
+  font-size: clamp(11px, 2.6vw, 14px);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-line { margin: 0 auto; max-width: 30em; color: var(--sub); font-size: clamp(14px, 3.4vw, 16px); text-wrap: balance; }
+
+.view-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  color: var(--cream);
+  text-align: center;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.view-title .num { color: var(--gold-hi); font-family: var(--latin); }
+
+.hint { margin: 6px 0 0; color: var(--quiet); font-size: 13.5px; line-height: 1.6; }
+.hint.center { text-align: center; }
+
+/* ---------- 패널 ---------- */
+.setup-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) {
+  .setup-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+}
+.setup-main, .setup-side { min-width: 0; display: grid; gap: 14px; align-content: start; }
+
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 29, 56, .78), rgba(13, 20, 40, .86));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  padding: clamp(15px, 3.2vw, 22px);
+  box-shadow: var(--shadow-card);
+}
+.panel::before {
+  content: "";
+  position: absolute; inset: 5px;
+  border-radius: calc(var(--radius) - 5px);
+  border: 1px solid rgba(212, 175, 87, .10);
+  pointer-events: none;
+}
+
+.panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold-hi);
+  letter-spacing: .01em;
+}
+.panel-title em { font-style: normal; font-family: var(--sans); font-weight: 500; font-size: 13px; color: var(--quiet); }
+.panel-no {
+  font-family: var(--latin);
+  font-size: 14px;
+  letter-spacing: .12em;
+  color: var(--gold);
+  opacity: .85;
+}
+.panel-title.no-num { gap: 6px; }
+.panel-title .count {
+  margin-left: auto;
+  font-family: var(--latin);
+  font-style: normal;
+  font-size: 14px;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+.panel-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panel-row .hint { margin-top: 2px; }
+
+/* ---------- 입력 ---------- */
+.input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .72);
+  color: var(--cream);
+  font-size: 16px;
+  line-height: 1.55;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.input::placeholder { color: #8e846c; }
+.input:focus { outline: none; border-color: var(--gold-hi); box-shadow: 0 0 0 3px rgba(212, 175, 87, .18); }
+textarea.input { resize: vertical; min-height: 100px; }
+
+/* ---------- 주제 칩 ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .55);
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+}
+.chip:hover { border-color: var(--gold-line-strong); color: var(--cream); }
+.chip:active { transform: scale(.97); }
+.chip[aria-checked="true"], .chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(243, 217, 145, .24), rgba(212, 175, 87, .14));
+  border-color: var(--gold-hi);
+  color: var(--gold-hi);
+  box-shadow: 0 0 0 1px rgba(243, 217, 145, .25), 0 6px 18px rgba(0, 0, 0, .3);
+}
+
+/* ---------- 배열법 선택 카드 ---------- */
+.spreads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 560px) { .spreads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.spread {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 14px 12px;
+  min-height: 92px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .55);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .12s ease;
+}
+.spread:hover { border-color: var(--gold-line-strong); }
+.spread:active { transform: scale(.985); }
+.spread[aria-checked="true"] {
+  border-color: var(--gold-hi);
+  background: linear-gradient(160deg, rgba(243, 217, 145, .20), rgba(212, 175, 87, .08) 60%, rgba(8, 13, 28, .5));
+  box-shadow: 0 0 0 1px rgba(243, 217, 145, .25), 0 8px 22px rgba(0, 0, 0, .32);
+}
+.spread-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.spread-name { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--cream); }
+.spread[aria-checked="true"] .spread-name { color: var(--gold-hi); }
+.spread-count { font-family: var(--latin); font-size: 13px; letter-spacing: .08em; color: var(--gold); white-space: nowrap; }
+.spread-pos { display: block; margin: 6px 0 0; font-size: 13px; color: var(--sub); line-height: 1.55; }
+.spread-mini { display: flex; gap: 4px; margin-top: 9px; }
+.spread-mini i {
+  display: block;
+  width: 13px; height: 19px;
+  border-radius: 2.5px;
+  border: 1px solid var(--gold-lo);
+  background: linear-gradient(160deg, rgba(243, 217, 145, .32), rgba(154, 118, 43, .18));
+}
+.spread[aria-checked="true"] .spread-mini i { border-color: var(--gold-hi); background: linear-gradient(160deg, rgba(243, 217, 145, .6), rgba(154, 118, 43, .3)); }
+
+/* ---------- 스위치 ---------- */
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 62px; height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .8);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+  padding: 0;
+}
+.switch-knob {
+  position: absolute;
+  top: 5px; left: 5px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #cfc6ad, #8d846e);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), background .2s ease;
+}
+.switch[aria-checked="true"] { background: linear-gradient(180deg, rgba(212, 175, 87, .4), rgba(154, 118, 43, .3)); border-color: var(--gold-hi); }
+.switch[aria-checked="true"] .switch-knob { transform: translateX(20px); background: linear-gradient(180deg, #fbf0c9, #d4af57); }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+}
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn[disabled] { opacity: .38; cursor: not-allowed; transform: none; }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.btn-gold {
+  background: linear-gradient(180deg, #f7e2a4 0%, #e2bd66 42%, #c49a3f 100%);
+  color: #141021;
+  border-color: #f3d991;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.btn-gold:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 0 3px rgba(243, 217, 145, .16); }
+
+.btn-outline {
+  background: rgba(8, 13, 28, .55);
+  border-color: var(--gold-line-strong);
+  color: var(--cream);
+}
+.btn-outline:hover { background: rgba(212, 175, 87, .13); border-color: var(--gold-hi); }
+
+.btn-ghost {
+  background: none;
+  border-color: transparent;
+  color: var(--gold-hi);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.btn-ghost:hover { background: rgba(212, 175, 87, .10); }
+
+.btn-xl { width: 100%; min-height: 58px; font-size: 17.5px; letter-spacing: .02em; margin-top: 4px; }
+.btn-sm { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+
+/* ---------- 최근 기록 ---------- */
+.history-list { display: grid; gap: 8px; }
+.history-empty {
+  margin: 2px 0 0;
+  padding: 16px 12px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+  border: 1px dashed var(--gold-line);
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.history-item {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: 13px;
+  background: rgba(8, 13, 28, .5);
+  overflow: hidden;
+  transition: border-color .18s ease, background .18s ease;
+}
+.history-item:hover { border-color: var(--gold-line-strong); background: rgba(212, 175, 87, .07); }
+.history-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 12px;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.history-when { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gold); font-family: var(--latin); letter-spacing: .04em; }
+.history-when .htopic { font-family: var(--sans); color: var(--sub); letter-spacing: 0; }
+.history-cards { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 600; color: var(--cream); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-q { display: block; margin-top: 1px; font-size: 12.5px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-del {
+  flex: 0 0 auto;
+  width: 54px;
+  border: 0;
+  border-left: 1px solid var(--gold-line);
+  background: none;
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.history-del:hover { background: rgba(228, 167, 155, .12); color: var(--rose); }
+.history-del.is-armed { background: rgba(228, 167, 155, .22); color: var(--rose); }
+
+/* ---------- 카드 뽑기 화면 ---------- */
+.pick-head { text-align: center; margin-bottom: clamp(14px, 3vw, 22px); }
+.pick-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.pick-progress {
+  font-family: var(--latin);
+  font-size: 14px;
+  letter-spacing: .06em;
+  color: var(--gold-hi);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: rgba(8, 13, 28, .5);
+  white-space: nowrap;
+}
+.pick-progress strong { color: var(--gold-hi); font-weight: 700; }
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 9px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px 2px 8px;
+}
+@media (min-width: 640px) {
+  .deck { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px 14px; padding-top: 16px; }
+}
+.pick-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .2s ease, filter .2s ease;
+}
+.deck.is-dealing .pick-card { animation: dealIn .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 16ms); }
+@keyframes dealIn {
+  0% { opacity: 0; transform: translateY(-34px) rotate(calc(var(--tilt, 0deg) * 3)) scale(.82); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+.pick-card svg { display: block; width: 100%; height: 100%; border-radius: 7px; box-shadow: 0 7px 16px rgba(0, 0, 0, .5); transition: box-shadow .2s ease; }
+.pick-card:hover:not(.is-locked) svg { box-shadow: 0 10px 22px rgba(0, 0, 0, .55), 0 0 0 1px rgba(243, 217, 145, .55); }
+.pick-card:active:not(.is-locked) { transform: translateY(-4px) scale(.97); }
+.pick-card.is-picked { transform: translateY(-9px); }
+.pick-card.is-picked svg {
+  box-shadow: 0 0 0 2px var(--gold-hi), 0 0 0 5px rgba(243, 217, 145, .22), 0 14px 26px rgba(0, 0, 0, .6);
+}
+.pick-card.is-locked { opacity: .28; filter: saturate(.45); cursor: default; }
+.pick-no {
+  position: absolute;
+  top: -8px; right: -6px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fbf0c9, #d4af57);
+  color: #141021;
+  font-family: var(--latin);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+.pick-card.is-picked .pick-no { display: inline-flex; }
+.deck.is-reshuffling .pick-card { animation: reshuffle .5s cubic-bezier(.3, .8, .3, 1) both; animation-delay: calc(var(--i) * 13ms); }
+@keyframes reshuffle {
+  0% { opacity: .25; transform: translateY(14px) rotateY(180deg) scale(.86); }
+  60% { opacity: 1; transform: rotateY(0deg) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+.pick-card .card-idx { position: absolute; inset: 0; border-radius: 7px; pointer-events: none; }
+
+.pick-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  max-width: 780px;
+  margin: 8px auto 0;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(11, 16, 33, 0), rgba(11, 16, 33, .92) 32%, #0b1021 100%);
+}
+.pick-foot .btn { min-height: 54px; }
+
+/* ---------- 리딩(카드 펼침) 화면 ---------- */
+.reading-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .5);
+  color: var(--sub);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.meta-pill strong { color: var(--gold-hi); font-weight: 600; margin-left: 4px; }
+
+.reading-question {
+  max-width: 760px;
+  margin: 4px auto 14px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: rgba(212, 175, 87, .08);
+  color: var(--cream);
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.reading-question span { display: block; font-size: 12px; letter-spacing: .08em; color: var(--gold); margin-bottom: 2px; }
+.reading-question p { margin: 0; }
+
+.reading-title-row { text-align: center; margin: clamp(8px, 2vw, 16px) 0 clamp(14px, 3vw, 22px); }
+.reading-title-row .view-title { margin-bottom: 4px; }
+.reading-title-row .hint { margin-top: 0; }
+
+/* 카드 테이블 */
+.table {
+  --n: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: clamp(7px, 2vw, 18px);
+  align-items: start;
+  max-width: calc(var(--n) * 190px);
+  margin: 0 auto;
+  padding: 2px 0 4px;
+}
+@media (max-width: 520px) { .table { max-width: 100%; } }
+.slot { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.slot-label {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(12px, 3vw, 16px);
+  letter-spacing: .02em;
+  color: var(--gold-hi);
+  text-align: center;
+  white-space: nowrap;
+}
+.slot-label::after {
+  content: "";
+  display: block;
+  width: 22px; height: 1px;
+  margin: 4px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
+}
+
+.tcard {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  aspect-ratio: 2 / 3;
+  perspective: 1200px;
+  -webkit-tap-highlight-color: transparent;
+}
+.tcard-inner {
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .82s cubic-bezier(.22, .72, .2, 1);
+}
+.tcard:hover:not(.flipped) .tcard-inner { transform: translateY(-5px) rotateY(-10deg); }
+.tcard:active:not(.flipped) .tcard-inner { transform: translateY(-2px) scale(.98); }
+.tcard.flipped .tcard-inner { transform: rotateY(180deg); }
+.tcard-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 7px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
+}
+.tcard-face svg { display: block; width: 100%; height: 100%; }
+.tcard-face--front { transform: rotateY(180deg); }
+.tcard-art { display: block; width: 100%; height: 100%; transition: transform .82s cubic-bezier(.22, .72, .2, 1); }
+.tcard.rev .tcard-art { transform: rotate(180deg); }
+.tcard.flipped .tcard-face--front { box-shadow: 0 0 0 1px rgba(243, 217, 145, .5), 0 16px 34px rgba(0, 0, 0, .6); }
+.tcard.rev.flipped .tcard-face--front { box-shadow: 0 0 0 1px var(--rev-line), 0 16px 34px rgba(0, 0, 0, .6); }
+
+.slot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  min-height: 22px;
+  text-align: center;
+}
+.slot-name { font-size: clamp(11.5px, 2.8vw, 14.5px); font-weight: 700; color: var(--cream); white-space: nowrap; }
+.slot-name.is-tap { font-weight: 500; color: var(--quiet); font-size: clamp(11px, 2.6vw, 13px); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line-strong);
+  background: rgba(212, 175, 87, .13);
+  color: var(--gold-hi);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.badge--rev { border-color: var(--rev-line); background: rgba(127, 178, 222, .14); color: var(--rev); }
+.badge--lg { font-size: 12.5px; padding: 3px 10px; }
+
+.flip-bar { text-align: center; margin: clamp(16px, 3.4vw, 26px) auto 0; }
+.flip-bar .btn { min-height: 54px; padding-left: 28px; padding-right: 28px; }
+
+/* ---------- 해석 영역 ---------- */
+.details-wrap { margin-top: clamp(22px, 4.4vw, 38px); display: grid; gap: clamp(18px, 4vw, 30px); }
+@media (min-width: 900px) {
+  .details-wrap { max-width: 900px; width: 100%; margin-left: auto; margin-right: auto; }
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+.section-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(20px, 4.4vw, 26px);
+  color: var(--gold-hi);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.section-head .sec-orn { color: var(--gold); font-size: 13px; line-height: 1; }
+.section-head::before, .section-head::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 auto;
+  max-width: 140px;
+  background: linear-gradient(90deg, transparent, var(--gold-line-strong));
+}
+.section-head::after { transform: scaleX(-1); }
+
+.read-blocks { display: grid; gap: 14px; }
+.read-block {
+  position: relative;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  padding: clamp(16px, 3.4vw, 26px);
+  background: linear-gradient(180deg, rgba(20, 29, 56, .86), rgba(12, 19, 39, .92));
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.read-block.is-new { animation: blockIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+.read-block.no-anim { animation: none; }
+.details-wrap:not(.is-complete) .complete-only { display: none; }
+@keyframes blockIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.read-block::before {
+  content: "";
+  position: absolute; inset: 5px;
+  border-radius: calc(var(--radius) - 5px);
+  border: 1px solid rgba(212, 175, 87, .10);
+  pointer-events: none;
+}
+.read-block.is-rev { border-color: var(--rev-line); }
+.read-block.is-rev::before { border-color: rgba(169, 192, 223, .12); }
+
+.rb-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rb-medal {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px; height: 52px;
+  padding: 0 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle at 50% 35%, rgba(243, 217, 145, .24), rgba(11, 16, 33, .9) 70%);
+  color: var(--gold-hi);
+  font-family: var(--latin);
+  font-size: 19px;
+  letter-spacing: .02em;
+  box-shadow: inset 0 0 0 3px rgba(11, 16, 33, .7), 0 4px 12px rgba(0, 0, 0, .4);
+}
+.read-block.is-rev .rb-medal { border-color: var(--rev); color: var(--rev); background: radial-gradient(circle at 50% 35%, rgba(169, 192, 223, .2), rgba(11, 16, 33, .9) 70%); }
+.rb-title { flex: 1 1 140px; min-width: 0; }
+.rb-title h4 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(21px, 4.8vw, 27px); line-height: 1.25; color: var(--cream); }
+.rb-en { display: block; font-family: var(--latin); font-size: 12px; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+.rb-pos { font-size: 12.5px; color: var(--quiet); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+
+.rb-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 87, .22);
+  background: rgba(8, 13, 28, .55);
+  color: var(--sub);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.fact b { color: var(--cream); font-weight: 600; }
+.fact .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.fact--elem { border-color: var(--gold-line-strong); }
+
+.kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+.kw {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(212, 175, 87, .14);
+  border: 1px solid rgba(212, 175, 87, .32);
+  color: var(--gold-hi);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.read-block.is-rev .kw { background: rgba(127, 178, 222, .13); border-color: rgba(169, 192, 223, .35); color: #cfe0f4; }
+
+.rb-core { margin: 14px 0 0; color: var(--cream); font-size: 15.5px; line-height: 1.78; text-wrap: pretty; }
+
+.rb-topic {
+  margin: 14px 0 0;
+  padding: 13px 15px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(212, 175, 87, .22);
+  background: linear-gradient(180deg, rgba(212, 175, 87, .10), rgba(8, 13, 28, .35));
+  min-width: 0;
+}
+.rb-topic-label { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--gold); }
+.rb-topic-label svg { width: 14px; height: 14px; }
+.rb-topic p { margin: 0; color: var(--cream); font-size: 15px; line-height: 1.75; }
+
+.rb-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 13px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.rb-tip svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 4px; color: var(--gold-hi); }
+.rb-tip b { color: var(--gold-hi); font-weight: 700; }
+
+/* ---------- 종합 브리프 ---------- */
+.brief-lead {
+  margin: 0 0 16px;
+  color: var(--cream);
+  font-size: 15.5px;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.brief-lead strong { color: var(--gold-hi); font-weight: 700; }
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 720px) { .brief-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.brief-card {
+  border: 1px solid rgba(212, 175, 87, .22);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  background: rgba(8, 13, 28, .5);
+  min-width: 0;
+}
+.brief-card h4 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-hi);
+  letter-spacing: .02em;
+}
+.brief-card h4 + h4 { margin-top: 16px; }
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 52px; align-items: center; gap: 10px; }
+.bar-name { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--cream); }
+.bar-name i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.bar-track { height: 9px; border-radius: 999px; background: rgba(246, 239, 217, .08); overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 999px; width: var(--w, 0%); animation: barGrow .9s .12s both cubic-bezier(.2, .8, .2, 1); }
+@keyframes barGrow { from { width: 0%; } }
+.bar-val { font-size: 12.5px; color: var(--sub); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-row.is-zero .bar-name, .bar-row.is-zero .bar-val { color: var(--quiet); }
+.bar-row.is-zero .bar-track { opacity: .6; }
+
+.ratio-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(246, 239, 217, .08); }
+.ratio-bar span { display: block; height: 100%; }
+.ratio-bar .r-up { background: linear-gradient(90deg, #d4af57, #f3d991); }
+.ratio-bar .r-rev { background: linear-gradient(90deg, #6f8fb5, #a9c0df); }
+.ratio-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 8px 0 0; font-size: 13px; color: var(--sub); }
+.ratio-legend b { color: var(--cream); }
+.ratio-legend .leg-rev b { color: var(--rev); }
+
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.flow li {
+  border: 1px solid var(--gold-line);
+  border-radius: 11px;
+  padding: 7px 2px 6px;
+  text-align: center;
+  background: rgba(11, 16, 33, .55);
+  opacity: .72;
+}
+.flow li.is-on { opacity: 1; border-color: var(--gold-hi); background: linear-gradient(180deg, rgba(243, 217, 145, .2), rgba(212, 175, 87, .08)); }
+.flow-step { display: block; font-size: 12px; color: var(--sub); }
+.flow-count { display: block; font-family: var(--latin); font-size: 20px; line-height: 1.2; color: var(--gold-hi); }
+
+/* ---------- 액션 ---------- */
+.action-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 2px;
+}
+@media (min-width: 560px) { .action-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.action-bar .btn { min-height: 52px; width: 100%; }
+
+/* ---------- 상담 CTA 카드 ---------- */
+.cta-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid var(--gold-line-strong);
+  padding: clamp(26px, 5vw, 44px) clamp(18px, 4.4vw, 40px) clamp(26px, 5vw, 40px);
+  background:
+    radial-gradient(120% 110% at 50% 0%, rgba(212, 175, 87, .20), rgba(20, 29, 56, .68) 52%, rgba(9, 14, 30, .94) 100%);
+  box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(9, 14, 30, .55), inset 0 0 0 6px rgba(212, 175, 87, .28);
+  margin-top: 2px;
+}
+.cta-card::before, .cta-card::after {
+  content: "";
+  position: absolute;
+  width: 120px; height: 120px;
+  border: 1px solid rgba(212, 175, 87, .35);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.cta-card::before { top: -84px; left: -84px; }
+.cta-card::after { bottom: -84px; right: -84px; }
+.cta-orn { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); margin-bottom: 10px; }
+.cta-orn .orn-line { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.cta-orn .orn-line:last-child { transform: scaleX(-1); }
+.cta-orn svg { width: 24px; height: 24px; }
+.cta-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(21px, 4.8vw, 30px);
+  line-height: 1.35;
+  color: var(--gold-hi);
+  text-wrap: balance;
+}
+.cta-desc {
+  margin: 0 auto;
+  max-width: 34em;
+  color: var(--cream);
+  font-size: clamp(14.5px, 3.5vw, 16px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.cta-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin: 18px auto 0;
+  max-width: 560px;
+}
+@media (min-width: 520px) { .cta-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cta-actions .btn:only-child { grid-column: 1 / -1; } .cta-actions .btn:first-child:nth-last-child(3) { grid-column: 1 / -1; } }
+.cta-actions .btn { min-height: 54px; width: 100%; font-size: 15.5px; padding-left: 14px; padding-right: 14px; }
+.cta-actions .btn small { display: block; font-size: 12px; font-weight: 600; opacity: .82; letter-spacing: 0; }
+.cta-actions .btn { flex-direction: column; gap: 1px; line-height: 1.3; }
+.cta-empty {
+  margin: 16px auto 0;
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px dashed var(--gold-line-strong);
+  color: var(--sub);
+  font-size: 13.5px;
+}
+.cta-foot { margin: 14px 0 0; color: var(--quiet); font-size: 12px; letter-spacing: .02em; }
+
+/* ---------- 하단 고지 ---------- */
+.foot { margin-top: clamp(28px, 5vw, 48px); padding-top: 16px; border-top: 1px solid var(--gold-line); text-align: center; }
+.foot-note { margin: 0 auto; max-width: 46em; color: var(--quiet); font-size: 12.5px; line-height: 1.7; text-wrap: pretty; }
+
+/* ---------- 설정 시트 ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 6, 13, .74);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.sheet {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(580px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #16213f 0%, #0c1329 100%);
+  border: 1px solid var(--gold-line-strong);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  padding: 18px clamp(16px, 4vw, 24px) calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -22px 60px rgba(0, 0, 0, .65);
+  animation: sheetUp .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes sheetUp { from { transform: translate(-50%, 26px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+@media (min-width: 640px) {
+  .sheet {
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-bottom: 1px solid var(--gold-line-strong);
+    border-radius: 22px;
+    animation: sheetPop .3s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  @keyframes sheetPop { from { transform: translate(-50%, -46%); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.sheet-head h2 { margin: 0; font-family: var(--serif); font-size: 21px; color: var(--gold-hi); }
+.sheet-note { margin: 0 0 14px; color: var(--quiet); font-size: 13px; line-height: 1.6; }
+
+.preset-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 13px;
+  border: 1px dashed var(--gold-line-strong);
+  border-radius: 14px;
+  background: rgba(212, 175, 87, .06);
+  margin-bottom: 14px;
+}
+.preset-label { font-size: 12.5px; font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+.preset-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.preset-btns .btn { padding-left: 8px; padding-right: 8px; font-size: 13px; min-height: 46px; }
+
+.field { display: block; margin-bottom: 12px; }
+.field-label { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; font-size: 13.5px; font-weight: 700; color: var(--gold-hi); }
+.field-label em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--quiet); }
+.field-group { border: 0; padding: 0; margin: 0 0 12px; }
+.field-group legend { padding: 0; margin: 4px 0 10px; font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--gold-hi); letter-spacing: .02em; }
+.field-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 10px; }
+@media (min-width: 520px) { .field-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+.sheet-foot .btn { flex: 1 1 140px; }
+
+.copy-area {
+  min-height: 320px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+  margin-bottom: 10px;
+}
+.copy-alt { justify-self: center; margin-top: -14px; color: var(--sub); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold-line-strong); }
+.copy-alt:hover { color: var(--gold-hi); }
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 90;
+  transform: translate(-50%, 16px);
+  max-width: calc(100vw - 32px);
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line-strong);
+  background: linear-gradient(180deg, #1d294d, #101830);
+  color: var(--gold-hi);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ==========================================================================
+   제안메일 수신자용 퍼널 (v2) — 부드러운 쉼표 톤
+   · jp  : 기본. 10초 원카드 진입 → 카드 해석 → 한 줄 메모 → 자료 카드
+   · general : 중립. JP 관련 문구·링크는 모두 숨김
+   ========================================================================== */
+body[data-mode="general"] .jp-only { display: none !important; }
+body[data-mode="jp"] .general-only { display: none !important; }
+
+.hero-brand {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(12.5px, 3vw, 14px);
+  letter-spacing: .32em;
+  color: var(--gold);
+  opacity: .9;
+}
+.hero-sub {
+  margin: 0 auto 8px;
+  max-width: 26em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(15.5px, 3.9vw, 19px);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.hero-line { font-size: clamp(13.5px, 3.3vw, 15px); }
+
+/* ---------- 첫 화면 — 조밀한 선택지 + 하단 고정 시작 버튼 ---------- */
+#view-setup .setup-main { gap: 8px; }
+#view-setup .setup-main > .panel { padding: 11px 14px 12px; }
+#view-setup .setup-main .panel-title { margin-bottom: 8px; font-size: 17px; }
+#view-setup .setup-main > .panel.panel-q { padding: 5px 14px; }
+#view-setup .setup-main > .panel.panel-rev { padding: 8px 14px; align-items: center; }
+.panel-rev .panel-title { margin-bottom: 2px; }
+.panel-rev .hint { font-size: 12.5px; line-height: 1.55; }
+
+.spreads { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.spread {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 7px 14px;
+}
+.spread-mini { margin-top: 0; flex: 0 0 auto; gap: 3px; }
+.spread-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.spread-name { font-size: 16.5px; line-height: 1.3; }
+.spread-pos { margin: 1px 0 0; font-size: 12.5px; line-height: 1.45; }
+.spread-count { flex: 0 0 auto; font-size: 13px; }
+
+.q-details summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.q-details summary::-webkit-details-marker { display: none; }
+.q-summary-text { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--gold-hi); line-height: 1.4; }
+.q-summary-text em { font-style: normal; font-family: var(--sans); font-weight: 500; font-size: 12.5px; color: var(--quiet); margin-left: 4px; }
+.q-chev {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.q-details[open] .q-chev { transform: rotate(45deg); }
+.q-details .question-input { margin-top: 8px; min-height: 60px; }
+
+.start-dock {
+  padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
+}
+@media (max-width: 899px) {
+  .start-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    padding: 10px 0 calc(4px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(11, 16, 33, 0) 0%, rgba(11, 16, 33, .92) 34%, rgba(11, 16, 33, .98) 100%);
+  }
+}
+.start-dock .hint { margin-top: 6px; font-size: 12.5px; }
+.cta-start { gap: 12px; padding-top: 9px; padding-bottom: 9px; }
+.cta-start-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.28; text-align: left; }
+.cta-start-label { font-size: 17.5px; font-weight: 800; letter-spacing: .01em; }
+.cta-start-meta { font-size: 12px; font-weight: 600; opacity: .72; letter-spacing: .01em; }
+
+/* 데스크톱: 첫 화면 안에서 시작 버튼까지 한 번에 보이도록 조밀하게 */
+@media (min-width: 900px) {
+  .hero { padding: 2px 0 10px; }
+  .hero-brand { margin-bottom: 4px; }
+  .hero-title { font-size: 36px; margin-bottom: 4px; }
+  .hero-sub { font-size: 17px; margin-bottom: 4px; }
+  .hero-line { font-size: 14px; max-width: 48em; }
+  .spreads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "text count" "mini mini";
+    align-items: start;
+    row-gap: 6px;
+    column-gap: 8px;
+    min-height: 0;
+    padding: 10px 14px;
+  }
+  .spread-text { grid-area: text; }
+  .spread-count { grid-area: count; }
+  .spread-mini { grid-area: mini; }
+  .spread-pos { font-size: 12px; }
+  .start-dock { padding-top: 2px; }
+}
+
+/* 원카드(1장)는 모바일에서도 카드가 화면을 다 차지하지 않게 */
+.table[data-n="1"] { max-width: 190px; }
+
+/* ---------- 결과 — 카드가 떠올리게 하는 한 줄 ---------- */
+.bridge-box {
+  padding: 15px 20px 16px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--gold-line);
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(90deg, rgba(212, 175, 87, .12), rgba(20, 29, 56, .5) 55%, rgba(12, 19, 39, .7));
+  text-align: left;
+}
+.bridge-eyebrow { margin: 0 0 6px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--gold); }
+.bridge-eyebrow .sec-orn { font-size: 11px; line-height: 1; }
+.bridge-line { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(15px, 3.6vw, 17px); line-height: 1.7; color: var(--cream); text-wrap: pretty; }
+.bridge-line b { color: var(--gold-hi); font-weight: 700; }
+
+/* ---------- 결과 — 함께 보낸 자료 카드 (차분한 주석·자료함) ---------- */
+.offer-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid var(--gold-line-strong);
+  padding: clamp(22px, 4.8vw, 40px) clamp(16px, 4.2vw, 38px) clamp(16px, 4vw, 28px);
+  background: radial-gradient(120% 110% at 50% 0%, rgba(212, 175, 87, .16), rgba(20, 29, 56, .68) 54%, rgba(9, 14, 30, .94) 100%);
+  box-shadow: var(--shadow-card), inset 0 0 0 5px rgba(9, 14, 30, .55), inset 0 0 0 6px rgba(212, 175, 87, .26);
+}
+.offer-card::before, .offer-card::after {
+  content: "";
+  position: absolute;
+  width: 120px; height: 120px;
+  border: 1px solid rgba(212, 175, 87, .3);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.offer-card::before { top: -84px; left: -84px; }
+.offer-card::after { bottom: -84px; right: -84px; }
+.offer-orn { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); margin-bottom: 8px; }
+.offer-orn .orn-line { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.offer-orn .orn-line:last-child { transform: scaleX(-1); }
+.offer-orn svg { width: 22px; height: 22px; }
+.offer-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .22em; color: var(--gold); }
+.offer-title { margin: 0 0 8px; font-family: var(--serif); font-weight: 800; font-size: clamp(20px, 4.6vw, 27px); line-height: 1.42; color: var(--gold-hi); text-wrap: balance; }
+.offer-desc { margin: 0 auto; max-width: 34em; color: var(--cream); font-size: clamp(14px, 3.4vw, 15.5px); line-height: 1.75; text-wrap: pretty; }
+.offer-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 16px auto 0; max-width: 640px; }
+@media (min-width: 720px) { .offer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
+.offer-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 13, 28, .55);
+  color: var(--cream);
+  text-decoration: none;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease, transform .12s ease;
+}
+.offer-link:hover { border-color: var(--gold-hi); background: rgba(212, 175, 87, .12); }
+.offer-link:active { transform: scale(.985); }
+.offer-link svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--gold-hi); }
+.offer-link-text { display: flex; flex-direction: column; min-width: 0; }
+.offer-link-text b { font-size: 15px; font-weight: 700; color: var(--gold-hi); line-height: 1.35; }
+.offer-link-text small { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+.offer-link--primary {
+  border-color: #f3d991;
+  background: linear-gradient(180deg, #f7e2a4 0%, #e2bd66 46%, #c49a3f 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.offer-link--primary svg, .offer-link--primary b { color: #1a1408; }
+.offer-link--primary small { color: #4b3a12; }
+.offer-link--primary:hover { border-color: #fff0c0; background: linear-gradient(180deg, #fbeab6 0%, #e8c673 46%, #caa247 100%); }
+.offer-price { margin: 14px auto 0; max-width: 40em; color: var(--sub); font-size: 12.5px; line-height: 1.7; font-weight: 500; opacity: .88; }
+.offer-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px; margin-top: 4px; }
+.offer-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--sub);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.offer-contact a:hover { color: var(--gold-hi); }
+.offer-contact a svg { width: 16px; height: 16px; color: var(--gold); }
+.offer-contact a b { color: var(--cream); font-weight: 700; }
+.offer-contact-dot { color: var(--gold-lo); }
+
+/* ---------- 설정 시트 — 프리셋 활성 표시 ---------- */
+.preset-btns .btn.is-active {
+  border-color: var(--gold-hi);
+  color: var(--gold-hi);
+  background: rgba(212, 175, 87, .14);
+  box-shadow: 0 0 0 1px rgba(243, 217, 145, .2);
+}
+.field-group legend em { font-style: normal; font-family: var(--sans); font-weight: 500; font-size: 12px; color: var(--quiet); margin-left: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e3a6"/>
+      <stop offset=".45" stop-color="#d4af57"/>
+      <stop offset="1" stop-color="#9a762b"/>
+    </linearGradient>
+    <linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf0c9"/>
+      <stop offset=".4" stop-color="#d4af57"/>
+      <stop offset="1" stop-color="#8f6c25"/>
+    </linearGradient>
+    <radialGradient id="gBackGlow" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#243461"/>
+      <stop offset=".55" stop-color="#111a36"/>
+      <stop offset="1" stop-color="#070c1a"/>
+    </radialGradient>
+    <radialGradient id="gFrontGlow" cx="50%" cy="36%" r="68%">
+      <stop offset="0" stop-color="#27365f"/>
+      <stop offset=".58" stop-color="#121a34"/>
+      <stop offset="1" stop-color="#090e20"/>
+    </radialGradient>
+    <linearGradient id="gArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a52"/>
+      <stop offset="1" stop-color="#0c1329"/>
+    </linearGradient>
+
+    <!-- 별자리 한 조각 (좌상단 기준, 나머지는 미러로 배치) -->
+    <g id="cstA">
+      <path d="M40 76 L54 90 L44 106 L62 112 L72 100" fill="none" stroke="#d4af57" stroke-width=".9" opacity=".7"/>
+      <circle cx="40" cy="76" r="2.1" fill="#f3d991"/>
+      <circle cx="54" cy="90" r="2.4" fill="#f3d991"/>
+      <circle cx="44" cy="106" r="2.1" fill="#f3d991"/>
+      <circle cx="62" cy="112" r="2.4" fill="#f3d991"/>
+      <circle cx="72" cy="100" r="2.1" fill="#f3d991"/>
+      <path d="M54 84 l1.3 3.7 3.7 1.3 -3.7 1.3 -1.3 3.7 -1.3 -3.7 -3.7 -1.3 3.7 -1.3 z" fill="#fbf0c9"/>
+    </g>
+  </defs>
+
+  <!-- ===================== 카드 뒷면 ===================== -->
+  <symbol id="sym-back" viewBox="0 0 240 360">
+    <rect x="0" y="0" width="240" height="360" rx="14" fill="url(#gBackGlow)"/>
+    <rect x="7" y="7" width="226" height="346" rx="11" fill="none" stroke="url(#gGold)" stroke-width="2.4"/>
+    <rect x="14.5" y="14.5" width="211" height="331" rx="7" fill="none" stroke="#d4af57" stroke-width="1" opacity=".8"/>
+    <rect x="20" y="20" width="200" height="320" rx="5" fill="none" stroke="#9a762b" stroke-width=".8" opacity=".65"/>
+
+    <!-- 모서리 별 -->
+    <g fill="#f3d991">
+      <path d="M30 23 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6 z"/>
+      <path d="M210 23 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6 z"/>
+      <path d="M30 323 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6 z"/>
+      <path d="M210 323 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6 z"/>
+    </g>
+    <g fill="none" stroke="#d4af57" stroke-width=".9" opacity=".75">
+      <circle cx="30" cy="30" r="7.5"/><circle cx="210" cy="30" r="7.5"/>
+      <circle cx="30" cy="330" r="7.5"/><circle cx="210" cy="330" r="7.5"/>
+    </g>
+
+    <!-- 위·아래 초승달 -->
+    <path d="M128 40 A16.4 16.4 0 0 0 128 72 A17.1 17.1 0 0 1 128 40 Z" fill="url(#gGold)"/>
+    <g transform="rotate(180 120 180)">
+      <path d="M128 40 A16.4 16.4 0 0 0 128 72 A17.1 17.1 0 0 1 128 40 Z" fill="url(#gGold)"/>
+    </g>
+
+    <!-- 별자리 네 모서리 -->
+    <use href="#cstA"/>
+    <use href="#cstA" transform="translate(240 0) scale(-1 1)"/>
+    <use href="#cstA" transform="translate(0 360) scale(1 -1)"/>
+    <use href="#cstA" transform="translate(240 360) scale(-1 -1)"/>
+
+    <!-- 가운데 로제트 -->
+    <circle cx="120" cy="180" r="55" fill="none" stroke="url(#gGold)" stroke-width="1.7"/>
+    <circle cx="120" cy="180" r="48" fill="none" stroke="#d4af57" stroke-width=".9" opacity=".7"/>
+    <g fill="none" stroke="#d4af57" stroke-width="1.3">
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(0 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(30 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(60 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(90 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(120 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(150 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(180 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(210 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(240 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(270 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(300 120 180)"/>
+      <ellipse cx="120" cy="150" rx="8" ry="23" transform="rotate(330 120 180)"/>
+    </g>
+    <g fill="#f3d991">
+      <circle cx="162.5" cy="191.4" r="1.7"/><circle cx="151.1" cy="211.1" r="1.7"/>
+      <circle cx="131.4" cy="222.5" r="1.7"/><circle cx="108.6" cy="222.5" r="1.7"/>
+      <circle cx="88.9" cy="211.1" r="1.7"/><circle cx="77.5" cy="191.4" r="1.7"/>
+      <circle cx="77.5" cy="168.6" r="1.7"/><circle cx="88.9" cy="148.9" r="1.7"/>
+      <circle cx="108.6" cy="137.5" r="1.7"/><circle cx="131.4" cy="137.5" r="1.7"/>
+      <circle cx="151.1" cy="148.9" r="1.7"/><circle cx="162.5" cy="168.6" r="1.7"/>
+    </g>
+    <path d="M120 158 L123.1 172.6 L135.6 164.4 L127.4 176.9 L142 180 L127.4 183.1 L135.6 195.6 L123.1 187.4 L120 202 L116.9 187.4 L104.4 195.6 L112.6 183.1 L98 180 L112.6 176.9 L104.4 164.4 L116.9 172.6 Z" fill="url(#gGold)"/>
+    <circle cx="120" cy="180" r="5" fill="#0b1021" stroke="#f3d991" stroke-width="1.2"/>
+
+    <!-- 보조 작은 별들 -->
+    <g fill="#f3d991">
+      <path d="M120 100 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 z"/>
+      <path d="M120 250 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 z"/>
+      <path d="M52 180 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 z" opacity=".85"/>
+      <path d="M188 180 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 z" opacity=".85"/>
+      <circle cx="120" cy="116" r="1.2"/><circle cx="120" cy="244" r="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- ===================== 22장 엠블럼 (120 × 120) ===================== -->
+  <!-- 0 바보: 태양 · 벼랑 위 깃발 · 나침반 별 -->
+  <symbol id="emb-0" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="26" r="10" fill="rgba(243,217,145,.2)"/>
+      <path d="M74 26 H80 M69.9 35.9 L74.1 40.1 M60 40 V46 M50.1 35.9 L45.9 40.1 M46 26 H40 M50.1 16.1 L45.9 11.9 M60 12 V6 M69.9 16.1 L74.1 11.9"/>
+      <path d="M12 102 L36 72 L48 86 L62 60 L82 88 L92 78 L108 102"/>
+      <path d="M62 60 V46"/>
+      <path d="M62 46 L76 50 L62 54 Z" fill="rgba(243,217,145,.5)"/>
+      <path d="M96 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#f3d991" stroke="none"/>
+      <circle cx="18" cy="108" r="2" fill="#f3d991" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- I 마법사: 무한대 · 지팡이 · 네 원소 -->
+  <symbol id="emb-1" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 30 C52 18 34 20 34 30 C34 40 52 42 60 30 C68 18 86 20 86 30 C86 40 68 42 60 30 Z"/>
+      <path d="M60 44 V104"/>
+      <path d="M60 38 l4.5 5.5 -4.5 5.5 -4.5 -5.5 z" fill="#f3d991" stroke="none"/>
+      <path d="M34 60 L40 70 H28 Z" fill="rgba(243,217,145,.32)"/>
+      <path d="M86 70 L92 60 H80 Z" fill="rgba(243,217,145,.32)"/>
+      <path d="M34 84 L40 94 H28 Z"/>
+      <path d="M31 90.5 H37"/>
+      <rect x="80" y="84" width="12" height="12"/>
+    </g>
+  </symbol>
+
+  <!-- II 여사제: 두 기둥 · 초승달 · 두루마리 -->
+  <symbol id="emb-2" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="38" width="14" height="66" rx="2"/>
+      <path d="M18 38 H40 M18 104 H40"/>
+      <rect x="84" y="38" width="14" height="66" rx="2"/>
+      <path d="M80 38 H102 M80 104 H102"/>
+      <path d="M68 14 A13 13 0 0 0 68 38 A12.5 12.5 0 0 1 68 14 Z" fill="#f3d991" stroke="none"/>
+      <path d="M36 52 Q60 42 84 52"/>
+      <rect x="44" y="74" width="32" height="16" rx="2" fill="rgba(243,217,145,.18)"/>
+      <path d="M50 79 H70 M50 85 H64" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- III 여황제: 금성 기호 · 밀이삭 -->
+  <symbol id="emb-3" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="42" r="14" fill="rgba(243,217,145,.14)"/>
+      <path d="M60 56 V86 M50 71 H70"/>
+      <path d="M52 106 C40 98 30 84 28 62"/>
+      <path d="M36 92 l-7 2 M39 85 l-8 2 M31 79 l-8 2 M34 72 l-8 3 M27 66 l-8 3 M30 60 l-7 3" stroke-width="1.8"/>
+      <g transform="translate(120 0) scale(-1 1)">
+        <path d="M52 106 C40 98 30 84 28 62"/>
+        <path d="M36 92 l-7 2 M39 85 l-8 2 M31 79 l-8 2 M34 72 l-8 3 M27 66 l-8 3 M30 60 l-7 3" stroke-width="1.8"/>
+      </g>
+      <path d="M22 26 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#f3d991" stroke="none"/>
+      <path d="M98 26 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#f3d991" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- IV 황제: 숫양 뿔 · 왕관 · 왕좌 -->
+  <symbol id="emb-4" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 42 C30 42 20 30 28 20 C34 13 44 18 40 27 C38 32 31 30 33 25"/>
+      <g transform="translate(120 0) scale(-1 1)">
+        <path d="M46 42 C30 42 20 30 28 20 C34 13 44 18 40 27 C38 32 31 30 33 25"/>
+      </g>
+      <path d="M46 64 V48 L54 56 L60 44 L66 56 L74 48 V64 Z" fill="rgba(243,217,145,.28)"/>
+      <path d="M50 66 H70 V100 H50 Z"/>
+      <path d="M42 76 H50 M70 76 H78"/>
+      <path d="M12 104 L28 88 L38 100 M82 100 L92 88 L108 104"/>
+    </g>
+  </symbol>
+
+  <!-- V 교황: 삼중관 · 교차한 열쇠 -->
+  <symbol id="emb-5" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 68 V46 C40 30 48 22 60 22 C72 22 80 30 80 46 V68 Z" fill="rgba(243,217,145,.16)"/>
+      <path d="M40 48 H80 M40 58 H80"/>
+      <circle cx="60" cy="35" r="2.4" fill="#f3d991" stroke="none"/>
+      <circle cx="60" cy="53" r="2.4" fill="#f3d991" stroke="none"/>
+      <circle cx="60" cy="63" r="2.4" fill="#f3d991" stroke="none"/>
+      <path d="M34 112 L84 82" stroke-width="2"/>
+      <circle cx="30" cy="112" r="5"/>
+      <path d="M74 88 l2 8 M79 85 l2 8" stroke-width="1.8"/>
+      <path d="M86 112 L36 82" stroke-width="2"/>
+      <circle cx="90" cy="112" r="5"/>
+      <path d="M46 88 l-2 8 M41 85 l-2 8" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- VI 연인: 태양 · 두 원의 교감 -->
+  <symbol id="emb-6" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="22" r="9" fill="rgba(243,217,145,.28)"/>
+      <path d="M72 22 H78 M69 31 L73.2 35.2 M60 34 V40 M51 31 L46.8 35.2 M48 22 H42 M51 13 L46.8 8.8 M60 10 V4 M69 13 L73.2 8.8" stroke-width="1.8"/>
+      <circle cx="43" cy="76" r="21"/>
+      <circle cx="77" cy="76" r="21"/>
+      <path d="M60 68 l5 8 -5 8 -5 -8 z" fill="#f3d991" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- VII 전차: 별빛 천개 · 수레바퀴 · 두 스핑크스 -->
+  <symbol id="emb-7" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 36 C34 16 86 16 86 36 Z" fill="rgba(243,217,145,.14)"/>
+      <path d="M34 36 H86"/>
+      <circle cx="48" cy="28" r="1.6" fill="#f3d991" stroke="none"/>
+      <circle cx="60" cy="24" r="1.6" fill="#f3d991" stroke="none"/>
+      <circle cx="72" cy="28" r="1.6" fill="#f3d991" stroke="none"/>
+      <path d="M42 36 V58 M78 36 V58"/>
+      <rect x="40" y="58" width="40" height="22" rx="2" fill="rgba(243,217,145,.1)"/>
+      <path d="M40 66 H80"/>
+      <circle cx="60" cy="88" r="12"/>
+      <circle cx="60" cy="88" r="2.8" fill="#f3d991" stroke="none"/>
+      <path d="M60 76 V100 M48 88 H72 M51.5 79.5 L68.5 96.5 M68.5 79.5 L51.5 96.5" stroke-width="1.3"/>
+      <path d="M14 106 Q26 86 38 106 Z" fill="rgba(243,217,145,.26)"/>
+      <path d="M82 106 Q94 86 106 106 Z" fill="rgba(243,217,145,.26)"/>
+    </g>
+  </symbol>
+
+  <!-- VIII 힘: 사자 얼굴 · 갈기 · 무한대 -->
+  <symbol id="emb-8" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 22 C52 10 34 12 34 22 C34 32 52 34 60 22 C68 10 86 12 86 22 C86 32 68 34 60 22 Z" stroke-width="2.2"/>
+      <g stroke-width="1.8">
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(0 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(30 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(60 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(90 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(120 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(150 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(180 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(210 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(240 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(270 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(300 60 72)"/>
+        <ellipse cx="60" cy="48" rx="5.5" ry="13" transform="rotate(330 60 72)"/>
+      </g>
+      <circle cx="60" cy="72" r="15" fill="#0e1730"/>
+      <path d="M48 61 L45 52 L55 57 Z" fill="#0e1730"/>
+      <path d="M72 61 L75 52 L65 57 Z" fill="#0e1730"/>
+      <circle cx="54" cy="70" r="1.9" fill="#f3d991" stroke="none"/>
+      <circle cx="66" cy="70" r="1.9" fill="#f3d991" stroke="none"/>
+      <path d="M60 74 l4 5 h-8 z" fill="#f3d991" stroke="none"/>
+      <path d="M60 79 v3 M60 82 q-4 4 -7 1 M60 82 q4 4 7 1" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- IX 은둔자: 등불 · 지팡이 · 산길 -->
+  <symbol id="emb-9" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M86 16 V104"/>
+      <path d="M86 28 H50 V34"/>
+      <path d="M36 46 L50 36 L64 46 V70 L50 82 L36 70 Z" fill="rgba(243,217,145,.12)"/>
+      <path d="M50 48 L53.5 55.5 L61 59 L53.5 62.5 L50 70 L46.5 62.5 L39 59 L46.5 55.5 Z" fill="#f3d991" stroke="none"/>
+      <path d="M14 104 H106"/>
+      <path d="M24 104 L40 88 L50 100 M96 104 L80 88 L70 100"/>
+    </g>
+  </symbol>
+
+  <!-- X 운명의 수레바퀴: 여덟 살 수레바퀴 -->
+  <symbol id="emb-10" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="60" r="36" fill="rgba(243,217,145,.05)"/>
+      <circle cx="60" cy="60" r="26" stroke-width="1.2" opacity=".75"/>
+      <path d="M68.3 63.4 L92.3 73.4 M63.4 68.3 L73.4 92.3 M56.6 68.3 L46.6 92.3 M51.7 63.4 L27.7 73.4 M51.7 56.6 L27.7 46.6 M56.6 51.7 L46.6 27.7 M63.4 51.7 L73.4 27.7 M68.3 56.6 L92.3 46.6" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="8" fill="rgba(243,217,145,.22)"/>
+      <circle cx="60" cy="60" r="2.6" fill="#f3d991" stroke="none"/>
+      <circle cx="60" cy="24" r="4" fill="#0b1021"/>
+      <circle cx="96" cy="60" r="4" fill="#0b1021"/>
+      <circle cx="60" cy="96" r="4" fill="#0b1021"/>
+      <circle cx="24" cy="60" r="4" fill="#0b1021"/>
+    </g>
+  </symbol>
+
+  <!-- XI 정의: 검 · 저울 -->
+  <symbol id="emb-11" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 10 L64.5 22 H55.5 Z" fill="#f3d991" stroke="none"/>
+      <path d="M60 22 V88"/>
+      <path d="M46 84 H74"/>
+      <path d="M60 88 V102"/>
+      <circle cx="60" cy="106" r="4"/>
+      <path d="M22 44 H98" stroke-width="2.4"/>
+      <circle cx="60" cy="44" r="4.5" fill="#0b1021"/>
+      <path d="M30 44 L22 66 M30 44 L38 66"/>
+      <path d="M18 66 H42 Q30 82 18 66 Z" fill="rgba(243,217,145,.24)"/>
+      <path d="M90 44 L82 66 M90 44 L98 66"/>
+      <path d="M78 66 H102 Q90 82 78 66 Z" fill="rgba(243,217,145,.24)"/>
+    </g>
+  </symbol>
+
+  <!-- XII 매달린 사람: 역T자 · 후광 -->
+  <symbol id="emb-12" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 20 H88"/>
+      <path d="M60 20 V34"/>
+      <path d="M60 34 L54 42 M60 34 L66 42"/>
+      <rect x="52" y="42" width="16" height="22" rx="4" fill="rgba(243,217,145,.14)"/>
+      <path d="M52 48 L40 56 M68 48 L80 56"/>
+      <circle cx="60" cy="76" r="9" fill="rgba(243,217,145,.3)"/>
+      <circle cx="60" cy="76" r="16" stroke-dasharray="3 4"/>
+      <path d="M60 96 V104 M48 92 L42 98 M72 92 L78 98" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- XIII 죽음: 떠오르는 태양 · 장미 · 초승달 -->
+  <symbol id="emb-13" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 88 H112"/>
+      <path d="M36 88 A24 24 0 0 1 84 88 Z" fill="url(#gGold)" opacity=".92"/>
+      <path d="M60 44 V34 M45 48 L39 41 M75 48 L81 41 M34 60 H24 M86 60 H96" stroke-width="1.8"/>
+      <path d="M24 106 V62"/>
+      <circle cx="24" cy="54" r="9" fill="rgba(243,217,145,.2)"/>
+      <circle cx="24" cy="54" r="4.5"/>
+      <path d="M24 94 q-8 -2 -10 -10 q8 1 10 10 M24 86 q8 -2 10 -10 q-8 1 -10 10" stroke-width="1.8"/>
+      <path d="M98 12 A12 12 0 0 0 98 36 A13.8 13.8 0 0 1 98 12 Z" fill="#f3d991" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- XIV 절제: 두 성배 · 물줄기 -->
+  <symbol id="emb-14" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 44 H40 L36 58 H24 Z" fill="rgba(243,217,145,.2)"/>
+      <path d="M30 58 V68 M23 68 H37"/>
+      <path d="M80 44 H100 L96 58 H84 Z" fill="rgba(243,217,145,.2)"/>
+      <path d="M90 58 V68 M83 68 H97"/>
+      <path d="M40 46 C50 24 70 24 80 46"/>
+      <path d="M42 56 C52 38 68 38 78 56" stroke-dasharray="2 4" stroke-width="1.6"/>
+      <path d="M60 82 C65 90 67 96 60 102 C53 96 55 90 60 82 Z" fill="#f3d991" stroke="none"/>
+      <path d="M14 110 Q24 104 34 110 T54 110 T74 110 T94 110 T106 110" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- XV 악마: 다섯 갈래 별 · 사슬 -->
+  <symbol id="emb-15" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="46" r="32"/>
+      <path d="M60 73 L44.1 24.2 L85.7 54.3 L34.3 54.3 L75.9 24.2 Z" fill="rgba(243,217,145,.18)"/>
+      <circle cx="60" cy="46" r="2.5" fill="#f3d991" stroke="none"/>
+      <rect x="28" y="92" width="20" height="11" rx="5.5" stroke-width="2"/>
+      <rect x="46" y="92" width="20" height="11" rx="5.5" stroke-width="2"/>
+      <rect x="68" y="93" width="18" height="10" rx="5" stroke-width="2" transform="rotate(16 77 98)" stroke-dasharray="3 3"/>
+    </g>
+  </symbol>
+
+  <!-- XVI 탑: 번개 · 탑 · 날아오르는 왕관 -->
+  <symbol id="emb-16" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 48 V36 H50 V44 H56 V36 H64 V44 H70 V36 H78 V48 Z" fill="rgba(243,217,145,.18)"/>
+      <path d="M46 48 V102 H74 V48"/>
+      <path d="M30 102 H90"/>
+      <path d="M20 104 L32 90 L42 102 M78 102 L88 90 L100 104"/>
+      <path d="M54 86 V66 A6 6 0 0 1 66 66 V86 Z" fill="rgba(243,217,145,.4)"/>
+      <path d="M104 8 L80 28 L88 33 L66 48" stroke="#f3d991" stroke-width="2.8"/>
+      <path d="M16 42 L20 28 L28 36 L34 24 L40 36 L38 42 Z" fill="rgba(243,217,145,.32)"/>
+      <path d="M100 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#f3d991" stroke="none"/>
+      <path d="M14 62 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#f3d991" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- XVII 별: 큰 별 · 일곱 별 · 물결 -->
+  <symbol id="emb-17" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 26 L63.8 44.8 L79.8 34.2 L69.2 50.2 L88 54 L69.2 57.8 L79.8 73.8 L63.8 63.2 L60 82 L56.2 63.2 L40.2 73.8 L50.8 57.8 L32 54 L50.8 50.2 L40.2 34.2 L56.2 44.8 Z" fill="rgba(243,217,145,.25)"/>
+      <circle cx="60" cy="54" r="7" fill="#f3d991" stroke="none"/>
+      <g fill="#f3d991" stroke="none">
+        <path d="M20 17 L21.6 20.4 L25 22 L21.6 23.6 L20 27 L18.4 23.6 L15 22 L18.4 20.4 Z"/>
+        <path d="M40 7 L41.6 10.4 L45 12 L41.6 13.6 L40 17 L38.4 13.6 L35 12 L38.4 10.4 Z"/>
+        <path d="M60 3 L61.6 6.4 L65 8 L61.6 9.6 L60 13 L58.4 9.6 L55 8 L58.4 6.4 Z"/>
+        <path d="M80 7 L81.6 10.4 L85 12 L81.6 13.6 L80 17 L78.4 13.6 L75 12 L78.4 10.4 Z"/>
+        <path d="M100 17 L101.6 20.4 L105 22 L101.6 23.6 L100 27 L98.4 23.6 L95 22 L98.4 20.4 Z"/>
+        <path d="M14 39 L15.6 42.4 L19 44 L15.6 45.6 L14 49 L12.4 45.6 L9 44 L12.4 42.4 Z"/>
+        <path d="M106 39 L107.6 42.4 L111 44 L107.6 45.6 L106 49 L104.4 45.6 L101 44 L104.4 42.4 Z"/>
+      </g>
+      <path d="M14 102 Q24 96 34 102 T54 102 T74 102 T94 102 T106 102" stroke-width="1.6"/>
+    </g>
+  </symbol>
+
+  <!-- XVIII 달: 보름달·초승달 · 두 탑 · 물결 -->
+  <symbol id="emb-18" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="42" r="24" fill="rgba(243,217,145,.1)"/>
+      <path d="M72 18 A24.1 24.1 0 0 0 72 66 A27.6 27.6 0 0 1 72 18 Z" fill="#f3d991" stroke="none"/>
+      <path d="M16 62 H28 V86 H16 Z"/>
+      <path d="M13 62 L22 48 L31 62"/>
+      <path d="M92 62 H104 V86 H92 Z"/>
+      <path d="M89 62 L98 48 L107 62"/>
+      <path d="M60 106 C46 96 74 88 60 78 C52 72 54 66 58 62" stroke-dasharray="2 4"/>
+      <path d="M14 108 Q24 102 34 108 T54 108 T74 108 T94 108 T106 108" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- XIX 태양: 열두 줄기 태양 · 해바라기 -->
+  <symbol id="emb-19" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="52" r="18" fill="rgba(243,217,145,.25)"/>
+      <circle cx="60" cy="52" r="11" fill="#f3d991" stroke="none"/>
+      <path d="M86 52 H97 M82.5 65 L92 70.5 M73 74.5 L78.5 84 M60 78 V89 M47 74.5 L41.5 84 M37.5 65 L28 70.5 M34 52 H23 M37.5 39 L28 33.5 M47 29.5 L41.5 20 M60 26 V15 M73 29.5 L78.5 20 M82.5 39 L92 33.5" stroke-width="2"/>
+      <circle cx="22" cy="100" r="6" fill="rgba(243,217,145,.85)"/>
+      <path d="M22 90 V85 M22 110 V115 M12 100 H7 M32 100 H37 M15 93 L11 89 M29 93 L33 89 M15 107 L11 111 M29 107 L33 111" stroke-width="1.8"/>
+      <circle cx="98" cy="100" r="6" fill="rgba(243,217,145,.85)"/>
+      <path d="M98 90 V85 M98 110 V115 M88 100 H83 M108 100 H113 M91 93 L87 89 M105 93 L109 89 M91 107 L87 111 M105 107 L109 111" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- XX 심판: 구름 · 나팔 · 깃발 · 소리 물결 -->
+  <symbol id="emb-20" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 34 a9 9 0 0 1 10 -12 a11 11 0 0 1 20 -4 a9 9 0 0 1 14 8 a7 7 0 0 1 -2 14 H30 a7 7 0 0 1 -6 -6 Z" fill="rgba(243,217,145,.16)"/>
+      <path d="M60 40 V58"/>
+      <path d="M48 58 H72 L80 76 H40 Z" fill="rgba(243,217,145,.3)"/>
+      <path d="M70 46 H94 V72 L82 65 L70 72 Z" fill="rgba(243,217,145,.16)"/>
+      <path d="M46 84 Q60 94 74 84 M36 90 Q60 110 84 90" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- XXI 세계: 월계관 · 지구본 · 네 원소 -->
+  <symbol id="emb-21" viewBox="0 0 120 120">
+    <g fill="none" stroke="#d4af57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="60" cy="58" rx="36" ry="42" stroke-width="7" stroke-dasharray="5 4"/>
+      <ellipse cx="60" cy="58" rx="29" ry="35" stroke-width="1.2" opacity=".8"/>
+      <circle cx="60" cy="58" r="14"/>
+      <ellipse cx="60" cy="58" rx="6" ry="14" stroke-width="1.5"/>
+      <path d="M46 58 H74 M48.5 48 H71.5 M48.5 68 H71.5" stroke-width="1.5"/>
+      <path d="M52 98 L46 112 L60 105 L74 112 L68 98" stroke-width="1.8"/>
+      <path d="M9 19 L14 28 H4 Z" stroke-width="1.8"/>
+      <path d="M111 28 L116 19 H106 Z" stroke-width="1.8"/>
+      <path d="M9 100 L14 109 H4 Z" stroke-width="1.8"/>
+      <path d="M5 105 H13" stroke-width="1.5"/>
+      <rect x="105" y="100" width="10" height="10" stroke-width="1.8"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+        <path d="M26 8 A13 13 0 1 0 32 27 A10 10 0 1 1 26 8 Z" fill="currentColor"/>
+        <path d="M27 13 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 z" fill="#f3d991"/>
+      </svg>
+      <span class="topbar-title" id="brandSmall">아르카나 리딩 룸</span>
+    </div>
+    <button type="button" class="icon-btn" id="openSettings" aria-label="브랜드·상담 설정 열기">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.08 4.14l.06.06a1.7 1.7 0 0 0 1.87.34H9.1A1.7 1.7 0 0 0 10.13 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.05a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/>
+      </svg>
+      <span>설정</span>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ============ 1. 상담 설정 (첫 화면) ============ -->
+    <section id="view-setup" class="view" aria-labelledby="brandHero">
+      <div class="hero">
+        <div class="hero-orn" aria-hidden="true">
+          <span class="orn-line"></span>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>
+          <span class="orn-line"></span>
+        </div>
+        <p class="hero-brand" id="brandHero">JP스튜디오</p>
+        <h1 class="hero-title" id="heroHook">잠깐 쉬어 가는 10초 타로</h1>
+        <p class="hero-sub" id="heroSub">새해 우리 곳의 흐름을 가볍게 한 장으로 만나 보세요.</p>
+        <p class="hero-line" id="heroLine">카드 한 장에 담긴 기운을 2027년 우리 곳의 홍보·매출 흐름에 가만히 견주어 봅니다.</p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-main">
+          <section class="panel" aria-labelledby="topicTitle">
+            <h2 class="panel-title" id="topicTitle"><span class="panel-no">01</span>상담 주제</h2>
+            <div class="chips" id="topicChips" role="radiogroup" aria-labelledby="topicTitle"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="spreadTitle">
+            <h2 class="panel-title" id="spreadTitle"><span class="panel-no">02</span>배열법</h2>
+            <div class="spreads" id="spreadList" role="radiogroup" aria-labelledby="spreadTitle"></div>
+          </section>
+
+          <section class="panel panel-q">
+            <details class="q-details" id="questionDetails">
+              <summary class="q-summary">
+                <span class="panel-no">03</span>
+                <span class="q-summary-text">질문 한 줄 더하기 <em>선택 · 안 적어도 됩니다</em></span>
+                <span class="q-chev" aria-hidden="true">＋</span>
+              </summary>
+              <label class="sr-only" for="questionInput">질문</label>
+              <textarea id="questionInput" class="input question-input" rows="2" maxlength="120" placeholder="예) 새해 신규 고객을 늘리려면?"></textarea>
+            </details>
+          </section>
+
+          <section class="panel panel-row panel-rev">
+            <div>
+              <h2 class="panel-title no-num" id="revTitle">역방향 카드</h2>
+              <p class="hint" id="revHint">역방향 해석을 함께 사용합니다. <span style="white-space:nowrap">(22장 × 정·역 = 44면)</span></p>
+            </div>
+            <button type="button" class="switch" id="revToggle" role="switch" aria-checked="true" aria-labelledby="revTitle"><span class="switch-knob"></span></button>
+          </section>
+
+          <div class="start-dock">
+            <button type="button" class="btn btn-gold btn-xl cta-start" id="startShuffle">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+              <span class="cta-start-text">
+                <span class="cta-start-label" id="startLabel">10초 타로 · 카드 1장 뽑기</span>
+                <span class="cta-start-meta" id="startMeta">일·사업 · 원카드 1장</span>
+              </span>
+            </button>
+            <p class="hint center" id="startHint">카드를 섞은 뒤, 마음이 가는 카드 한 장을 탭하면 바로 결과가 열립니다.</p>
+          </div>
+        </div>
+
+        <aside class="setup-side" aria-labelledby="historyTitle">
+          <section class="panel history-panel">
+            <h2 class="panel-title no-num" id="historyTitle">최근 리딩 기록 <span class="count" id="historyCount" aria-label="저장된 기록 수">0</span></h2>
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 2. 카드 뽑기 ============ -->
+    <section id="view-pick" class="view" hidden aria-labelledby="pickTitle">
+      <div class="pick-head">
+        <div class="pick-top">
+          <button type="button" class="btn btn-ghost btn-sm" id="backToSetup">← 처음으로</button>
+          <span class="pick-progress" id="pickProgress" aria-live="polite">0 / 3 선택</span>
+        </div>
+        <h2 id="pickTitle" class="view-title">마음이 가는 카드를 <span class="num" id="pickCount">3</span>장 골라 주세요</h2>
+        <p class="hint" id="pickSub">카드를 탭하면 선택됩니다. 같은 카드를 다시 탭하면 취소됩니다.</p>
+      </div>
+      <div class="deck" id="deck" role="group" aria-label="카드 덱 22장"></div>
+      <div class="pick-foot">
+        <button type="button" class="btn btn-outline" id="reshuffle">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          다시 섞기
+        </button>
+        <button type="button" class="btn btn-gold" id="confirmPick" disabled>선택 완료 · 카드 펼치기</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. 리딩 화면 ============ -->
+    <section id="view-reading" class="view" hidden aria-labelledby="readingTitle">
+      <div class="reading-head">
+        <button type="button" class="btn btn-ghost btn-sm" id="newReadingTop">← 새 리딩</button>
+        <div class="reading-meta" id="readingMeta"></div>
+      </div>
+      <div class="reading-question" id="readingQuestion" hidden><span>질문</span><p id="readingQuestionText"></p></div>
+      <div class="reading-title-row">
+        <h2 id="readingTitle" class="view-title">쓰리카드 리딩</h2>
+        <p class="hint" id="readingHint">카드를 한 장씩 탭해서 뒤집어 보세요.</p>
+      </div>
+
+      <div class="table" id="cardTable"></div>
+      <div class="flip-bar" id="flipBar">
+        <button type="button" class="btn btn-gold" id="flipAll">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v14"/></svg>
+          전체 한 번에 열기
+        </button>
+      </div>
+
+      <div class="details-wrap" id="detailsWrap" hidden>
+        <section id="interpretSection" aria-labelledby="interpretTitle">
+          <div class="section-head"><span class="sec-orn">✦</span><h3 id="interpretTitle">심층 해석</h3><span class="sec-orn">✦</span></div>
+          <div class="read-blocks" id="readBlocks"></div>
+        </section>
+
+        <section class="bridge-box jp-only" id="bridgeBox" aria-labelledby="bridgeTitle">
+          <p class="bridge-eyebrow" id="bridgeTitle"><span class="sec-orn" aria-hidden="true">✦</span>이번 카드가 떠올리게 하는 한 줄</p>
+          <p class="bridge-line" id="bridgeLine"></p>
+        </section>
+
+        <aside class="offer-card jp-only" id="offerCard" aria-labelledby="offerTitle">
+          <div class="offer-orn" aria-hidden="true">
+            <span class="orn-line"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>
+            <span class="orn-line"></span>
+          </div>
+          <p class="offer-eyebrow">함께 보낸 자료</p>
+          <h3 class="offer-title" id="offerTitle">함께 보내드린 메일, 편하실 때 살펴보셔도 좋아요</h3>
+          <p class="offer-desc">리딩의 여운이 남으셨다면, 메일에 담아 둔 자료와 30초 샘플을 가볍게 둘러보셔도 좋습니다.</p>
+
+          <div class="offer-links">
+            <a class="offer-link offer-link--primary" href="https://www.youtube.com/shorts/C88XVHkhXT8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span class="offer-link-text"><b>30초 샘플 가볍게 보기</b><small>30초 세로 홍보 쇼츠</small></span>
+            </a>
+            <a class="offer-link" href="https://drive.google.com/drive/folders/1Np6bnVpUmz406bSWgXbX0izg8urUzEqI" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span class="offer-link-text"><b>샘플 자료실 둘러보기</b><small>업종별 샘플·제안서 PDF</small></span>
+            </a>
+            <a class="offer-link" href="https://youtu.be/dX1mupHP8Qc" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>
+              <span class="offer-link-text"><b>16:9 안내 영상</b><small>한눈에 보는 안내</small></span>
+            </a>
+          </div>
+
+          <p class="offer-price">오픈 기념 특가 (~2027.1.15) · 스타터 49,000원 (정가 70,000원 · 30% 할인) · 월 관리형 149,000원 (정가 200,000원 · 25% 할인)</p>
+
+          <div class="offer-contact">
+            <a href="tel:010-4275-5586"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>전화 문의 <b>010-4275-5586</b></span></a>
+            <span class="offer-contact-dot" aria-hidden="true">·</span>
+            <a href="mailto:uhcho0013@daum.net?subject=[JP스튜디오]%20타로%20리딩%20후%20문의드립니다"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>메일 회신</span></a>
+          </div>
+        </aside>
+
+        <section class="complete-only" id="briefSection" aria-labelledby="briefTitle">
+          <div class="section-head"><span class="sec-orn">✦</span><h3 id="briefTitle">종합 리딩 브리프</h3><span class="sec-orn">✦</span></div>
+          <div class="panel" id="briefPanel"></div>
+        </section>
+
+        <div class="action-bar complete-only" id="actionBar">
+          <button type="button" class="btn btn-outline" id="copyBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            리딩 결과 복사
+          </button>
+          <a class="btn btn-outline" id="saveImgBtn" download="tarot-reading.png" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+            결과 이미지 저장
+          </a>
+          <button type="button" class="btn btn-outline" id="resetBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            새 리딩 시작
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm copy-alt complete-only" id="copySheetBtn">복사가 안 되나요? 텍스트로 직접 복사하기</button>
+
+        <aside class="cta-card complete-only general-only" id="ctaCard" aria-label="상담·문의 안내">
+          <div class="cta-orn" aria-hidden="true">
+            <span class="orn-line"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>
+            <span class="orn-line"></span>
+          </div>
+          <h3 class="cta-title" id="ctaTitle">리딩이 마음에 드셨나요?</h3>
+          <p class="cta-desc" id="ctaDesc">더 궁금한 점이 있거나 맞춤 안내가 필요하시면 편하게 문의해 주세요.</p>
+          <div class="cta-actions" id="ctaActions"></div>
+          <p class="cta-empty" id="ctaEmpty" hidden>상담·문의 채널을 준비 중입니다.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-note" id="footerNote">본 리딩은 전통 타로 상징에 기반한 자기 성찰·흥미용 콘텐츠이며, 중요한 결정의 전문적 자문을 대체하지 않습니다.</p>
+  </footer>
+</div>
+
+<!-- ============ 설정 시트 ============ -->
+<div class="sheet-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="sheet" id="settingsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet-head">
+    <h2 id="settingsTitle">브랜드 · 상담 설정</h2>
+    <button type="button" class="icon-btn" id="closeSettings" aria-label="설정 닫기" style="min-width:44px;padding:8px 12px">✕</button>
+  </div>
+  <p class="sheet-note">여기서 바꾼 내용은 이 기기에 자동 저장됩니다. 기본은 'JP스튜디오 제안메일용'이며, '일반 고객용 (중립)'으로 바꾸면 JP스튜디오 관련 문구와 링크가 모두 숨겨집니다.</p>
+
+  <div class="preset-row">
+    <span class="preset-label">빠른 프리셋</span>
+    <div class="preset-btns">
+      <button type="button" class="btn btn-outline btn-sm" id="presetJP" aria-pressed="true">JP스튜디오 제안메일용 (기본)</button>
+      <button type="button" class="btn btn-outline btn-sm" id="presetGeneral" aria-pressed="false">일반 고객용 (중립)</button>
+    </div>
+  </div>
+
+  <div id="settingsForm">
+    <label class="field">
+      <span class="field-label">상호명 <em>브랜드 타이틀</em></span>
+      <input type="text" id="setBrand" class="input" maxlength="24" autocomplete="off" placeholder="예) 아르카나 리딩 룸">
+    </label>
+    <label class="field">
+      <span class="field-label">하단 안내문구</span>
+      <textarea id="setFooter" class="input" rows="3" maxlength="140"></textarea>
+    </label>
+
+    <fieldset class="field-group">
+      <legend>상담·문의 CTA 카드 <em>일반 고객용 모드에서 표시</em></legend>
+      <label class="field">
+        <span class="field-label">제목</span>
+        <input type="text" id="setCtaTitle" class="input" maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">안내 문구</span>
+        <textarea id="setCtaDesc" class="input" rows="3" maxlength="200"></textarea>
+      </label>
+      <div class="field-2">
+        <label class="field">
+          <span class="field-label">전화번호</span>
+          <input type="tel" id="setPhone" class="input" inputmode="tel" maxlength="20" autocomplete="off" placeholder="예) 010-0000-0000">
+        </label>
+        <label class="field">
+          <span class="field-label">이메일</span>
+          <input type="email" id="setEmail" class="input" inputmode="email" maxlength="60" autocomplete="off" placeholder="예) hello@example.com">
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">상담 링크 URL <em>선택 · 비워 두면 버튼이 숨겨집니다</em></span>
+        <input type="url" id="setUrl" class="input" inputmode="url" maxlength="200" autocomplete="off" placeholder="https://">
+      </label>
+    </fieldset>
+  </div>
+
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-ghost btn-sm" id="resetSettings">기본값으로 되돌리기</button>
+    <button type="button" class="btn btn-gold" id="doneSettings">저장하고 닫기</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ 복사 도우미 (클립보드가 막힌 화면용 텍스트 선택 창) ============ -->
+<div class="sheet-backdrop" id="copyBackdrop" hidden></div>
+<aside class="sheet" id="copySheet" hidden role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="sheet-head">
+    <h2 id="copyTitle">리딩 결과 텍스트</h2>
+    <button type="button" class="icon-btn" id="copyClose" aria-label="텍스트 창 닫기" style="min-width:44px;padding:8px 12px">✕</button>
+  </div>
+  <p class="sheet-note">아래 내용을 길게 눌러 전체 선택한 뒤 복사해 카톡·문자에 붙여넣어 보세요.</p>
+  <textarea id="copyArea" class="input copy-area" rows="10" readonly aria-label="리딩 결과 텍스트"></textarea>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-outline" id="copySelectAll">전체 선택</button>
+    <button type="button" class="btn btn-gold" id="copyDone">닫기</button>
+  </div>
+</aside>
+
+<script>
+/* ==========================================================================
+   메이저 아르카나 22장 — 전통 라이더-웨이트 상징 기반 데이터
+   해석 톤: 긍정 코칭 & 실전 인사이트 (무섭거나 단정적인 점술 표현 금지)
+   ========================================================================== */
+const TOPICS = [
+  { id: "general", label: "종합운" },
+  { id: "work", label: "일·사업" },
+  { id: "money", label: "금전·재물" },
+  { id: "love", label: "연애·관계" },
+  { id: "heart", label: "마음·조언" }
+];
+
+const ELEMENTS = {
+  "불": { color: "var(--elem-fire)", trait: "열정과 실행력", phrase: "열정·실행력·추진력에 힘이 실리는 시기입니다" },
+  "물": { color: "var(--elem-water)", trait: "감정과 직관", phrase: "감정·직관·관계의 결이 섬세하게 흐르는 시기입니다" },
+  "공기": { color: "var(--elem-air)", trait: "생각과 소통", phrase: "생각·소통·정보가 활발히 오가는 시기입니다" },
+  "흙": { color: "var(--elem-earth)", trait: "현실성과 꾸준함", phrase: "현실적인 성과·안정·꾸준함이 빛을 발하는 시기입니다" }
+};
+
+const BANDS = [
+  { id: "시작", range: [0, 4], desc: "새로운 씨앗을 뿌리고 첫걸음을 떼기에 좋은 흐름입니다" },
+  { id: "전환", range: [5, 9], desc: "배운 것을 바탕으로 방향을 정리하고 한 단계 도약할 준비를 하는 흐름입니다" },
+  { id: "성숙", range: [10, 14], desc: "경험을 내면에 새기고 균형과 지혜를 다지는 흐름입니다" },
+  { id: "완성", range: [15, 21], desc: "큰 순환을 마무리하고 성과를 통합해 다음 장으로 넘어가는 흐름입니다" }
+];
+
+const CARDS = [
+  {
+    id: 0, roman: "0", ko: "바보", en: "The Fool",
+    element: "공기", astro: "천왕성", num: 0, numMeaning: "0 — 모든 가능성의 출발점",
+    kwUp: ["새로운 출발", "자유로운 도전", "순수한 호기심"],
+    kwRev: ["준비와 점검", "신중한 한 걸음", "내면의 목소리"],
+    coreUp: "벼랑 끝에서도 가볍게 발을 내딛는 여행자의 카드입니다. 아직 아무것도 정해지지 않았기에 모든 방향으로 문이 열려 있고, 순수한 호기심이 뜻밖의 좋은 기회를 불러옵니다.",
+    coreRev: "잠시 멈춰 짐을 가볍게 정리하고 방향을 확인하는 시간입니다. 서두르기보다 준비를 다지는 만큼 첫걸음이 한결 안정적으로 내디뎌집니다.",
+    topics: {
+      up: {
+        general: "새롭게 시작하는 일에 행운이 따르는 시기입니다. 작은 호기심 하나를 골라 가볍게 시도해 보시면 좋습니다.",
+        work: "새로운 아이디어가 빛을 발하는 때입니다. 완벽한 계획보다 첫 시도를 먼저 옮겨 보시면 뜻밖의 성과가 따라옵니다.",
+        money: "새로운 수입원이나 작은 투자 아이디어를 검토하기 좋은 흐름입니다. 큰 결정 전에 소액으로 가볍게 테스트해 보시면 좋습니다.",
+        love: "마음이 이끄는 대로 먼저 다가가 보기 좋은 시기입니다. 가벼운 인사 한마디가 새로운 인연의 문을 열어 줍니다.",
+        heart: "“해보지 않으면 모른다”는 가벼운 용기를 내어 보세요. 오늘은 완벽함보다 설렘을 따라가면 좋습니다."
+      },
+      rev: {
+        general: "잠시 속도를 늦추고 준비를 점검하는 시기입니다. 서두르지 않으면 오히려 더 좋은 타이밍이 열립니다.",
+        work: "새 일을 벌이기 전에 계획을 한 번 더 다듬어 보시면 좋습니다. 꼼꼼한 준비가 곧 경쟁력이 됩니다.",
+        money: "지출과 투자 계획을 꼼꼼히 되짚어 보는 흐름입니다. 작은 확인 하나가 알뜰한 선택을 이끌어 줍니다.",
+        love: "마음을 서둘러 표현하기보다 상대의 리듬을 살펴보세요. 차분한 관찰이 관계를 더 안정적으로 만듭니다.",
+        heart: "들뜬 마음을 가라앉히고 지금 나에게 필요한 것을 차분히 적어 보세요. 정리만으로도 길이 또렷해집니다."
+      }
+    },
+    tipUp: "오늘 해보고 싶었던 작은 한 가지를 5분 안에 시작해 보세요.",
+    tipRev: "시작 전에 필요한 준비 세 가지를 종이에 적어 보세요."
+  },
+  {
+    id: 1, roman: "I", ko: "마법사", en: "The Magician",
+    element: "공기", astro: "수성 · 쌍둥이자리", num: 1, numMeaning: "1 — 자아의 발현과 개척",
+    kwUp: ["창조와 실행", "자신감", "집중력"],
+    kwRev: ["역량 재정비", "계획의 구체화", "집중 분산 해소"],
+    coreUp: "네 원소를 모두 다룰 수 있는 도구가 테이블 위에 준비되어 있는 카드입니다. 생각을 말로, 말을 행동으로 연결할 때 원하는 결과가 현실로 나타납니다.",
+    coreRev: "가진 능력을 한 곳에 모아 집중하는 것이 먼저입니다. 계획을 조금 더 구체적으로 다듬으면 빠르게 실력이 발휘됩니다.",
+    topics: {
+      up: {
+        general: "무엇을 하든 “내가 먼저” 시작할 수 있는 힘을 가진 시기입니다. 원하는 바를 한 문장으로 선언하고 첫 행동을 옮겨 보세요.",
+        work: "기획·발표·영업 등 나의 능력을 보여 줄 기회가 찾아옵니다. 준비한 것을 자신 있게 꺼내 보여 주시면 좋은 평가가 따릅니다.",
+        money: "수익을 만드는 아이디어가 구체적으로 실현되는 시기입니다. 배운 기술이나 경험을 수입으로 연결해 보시면 좋습니다.",
+        love: "솔직한 표현이 큰 힘을 발휘합니다. 마음속 생각을 다정한 말로 전해 보시면 관계가 한층 가까워집니다.",
+        heart: "지금 나에게 있는 자원과 재능을 다시 세어 보세요. 이미 충분히 갖추고 있다는 확신이 힘이 됩니다."
+      },
+      rev: {
+        general: "능력은 있으나 초점이 여러 곳으로 흩어지기 쉬운 시기입니다. 중요한 한 가지에 집중하면 곧 좋은 결과로 이어집니다.",
+        work: "업무 우선순위를 다시 정리해 보시면 좋습니다. 가장 효과가 큰 일 하나를 골라 완성도 높게 마무리해 보세요.",
+        money: "수입과 지출의 흐름을 항목별로 정리해 보는 것이 도움이 됩니다. 새 계획은 서두르지 않고 구체화한 뒤 실행하세요.",
+        love: "표현이 조금 서툴게 전해질 수 있는 시기입니다. 말보다 진심이 잘 전달되는 방식(편지, 문자 등)을 골라 보세요.",
+        heart: "하고 싶은 일이 많을수록 가장 중요한 하나를 먼저 정해 보세요. 선택과 집중이 마음의 여유를 만들어 줍니다."
+      }
+    },
+    tipUp: "원하는 결과를 현재형 문장으로 소리 내어 말해 보세요.",
+    tipRev: "오늘 할 일 중 가장 중요한 한 가지에 30분을 온전히 써 보세요."
+  },
+  {
+    id: 2, roman: "II", ko: "여사제", en: "The High Priestess",
+    element: "물", astro: "달 · 게자리", num: 2, numMeaning: "2 — 균형과 직관의 조화",
+    kwUp: ["직관과 통찰", "조용한 지혜", "차분한 관찰"],
+    kwRev: ["내면의 소리 확인", "숨은 정보 살피기", "감정의 균형"],
+    coreUp: "두 기둥 사이에 앉아 고요히 본질을 바라보는 카드입니다. 말보다 침묵과 직관이 더 많은 것을 알려 주며, 아직 드러나지 않은 가능성이 조용히 익어 가고 있습니다.",
+    coreRev: "미처 지나쳤던 감정과 신호를 다시 들여다보는 시간입니다. 바깥의 소음에서 잠시 벗어나면 답이 또렷하게 들려옵니다.",
+    topics: {
+      up: {
+        general: "직감이 유난히 잘 맞는 시기입니다. 결정이 어려울 때는 마음이 가장 편안한 쪽을 골라 보세요.",
+        work: "자료와 정보를 꼼꼼히 살필수록 실력이 드러납니다. 서두르지 않고 흐름을 읽으면 좋은 기회를 포착할 수 있습니다.",
+        money: "눈에 보이는 숫자 뒤의 흐름을 읽기 좋은 시기입니다. 지출 습관을 조용히 살펴보면 절약의 포인트가 보입니다.",
+        love: "말하지 않아도 전해지는 마음의 결을 살펴보세요. 상대의 작은 신호를 다정하게 읽어 주면 관계가 깊어집니다.",
+        heart: "잠깐의 고요함이 가장 좋은 지혜를 줍니다. 오늘은 혼자만의 조용한 시간을 십 분만 가져 보세요."
+      },
+      rev: {
+        general: "마음속에 쌓아 둔 생각을 정리해 보는 시기입니다. 신뢰하는 사람과 이야기를 나누면 숨통이 트입니다.",
+        work: "혼자 판단하기보다 동료의 의견을 들어 보세요. 미처 보지 못한 정보가 뜻밖의 해법을 줍니다.",
+        money: "계약이나 조건을 다시 한 번 꼼꼼히 확인해 보세요. 작은 확인이 든든함을 만듭니다.",
+        love: "감정을 안으로만 담아 두지 말고 부드럽게 표현해 보세요. 솔직한 대화가 오해를 녹여 줍니다.",
+        heart: "내 감정에 이름을 붙여 보는 것만으로 마음이 가벼워집니다. 오늘의 기분을 한 줄로 적어 보세요."
+      }
+    },
+    tipUp: "오늘 결정할 일이 있다면 잠깐 눈을 감고 마음이 편한 쪽을 떠올려 보세요.",
+    tipRev: "궁금한 점 하나를 신뢰하는 사람에게 물어보세요."
+  },
+  {
+    id: 3, roman: "III", ko: "여황제", en: "The Empress",
+    element: "흙", astro: "금성 · 황소자리", num: 3, numMeaning: "3 — 풍요와 창조, 성장",
+    kwUp: ["풍요와 안식", "창조력", "따뜻한 돌봄"],
+    kwRev: ["자기 돌봄", "느긋한 페이스", "소소한 감사"],
+    coreUp: "밀이삭이 무성하게 익어 가는 들판처럼, 노력이 결실로 피어나는 카드입니다. 따뜻한 감성과 넉넉한 마음이 사람과 기회를 자연스럽게 끌어 모읍니다.",
+    coreRev: "바쁜 일상에서 잠시 벗어나 나와 주변을 돌보는 것이 먼저입니다. 속도를 조금 늦추면 그동안 숨겨 둔 풍요가 다시 보입니다.",
+    topics: {
+      up: {
+        general: "따뜻한 기운이 감도는 시기입니다. 주변 사람에게 다정하게 베풀면 그만큼 좋은 기운이 돌아옵니다.",
+        work: "창의적인 결과물이 좋은 반응을 얻습니다. 함께 일하는 사람을 배려하면 팀워크가 성과로 이어집니다.",
+        money: "노력한 만큼 풍요가 따르는 흐름입니다. 생활 속 작은 사치(꽃, 차 한 잔)가 오히려 일의 효율을 높여 줍니다.",
+        love: "돌봄과 애정이 넘치는 시기입니다. 소중한 사람에게 따뜻한 한마디를 건네 보세요.",
+        heart: "나 자신을 충분히 아껴 주세요. 잘 쉬고 잘 먹는 것이 가장 좋은 보약입니다."
+      },
+      rev: {
+        general: "주변을 챙기느라 정작 나를 뒤로 미뤄 두지 않았나요? 오늘은 나를 위한 시간을 먼저 챙겨 보세요.",
+        work: "일의 속도가 더디게 느껴져도 괜찮습니다. 기초를 다지는 이 시간이 나중에 큰 결실로 돌아옵니다.",
+        money: "계획 없이 쓰기 쉬운 시기입니다. 꼭 필요한 소비인지 한 번 더 생각해 보면 절약이 자연스러워집니다.",
+        love: "상대에게 기대만 하기보다 내 마음을 먼저 돌보세요. 나답게 있을 때 관계가 더 편안해집니다.",
+        heart: "스스로에게 너그러워지면 마음에 여유가 생깁니다. 오늘은 좋아하는 향기나 음악으로 기분을 채워 보세요."
+      }
+    },
+    tipUp: "오늘 꽃 한 송이나 좋아하는 차 한 잔으로 나를 위한 작은 풍요를 만들어 보세요.",
+    tipRev: "오늘 잠들기 전에 나에게 고마웠던 일 세 가지를 떠올려 보세요."
+  },
+  {
+    id: 4, roman: "IV", ko: "황제", en: "The Emperor",
+    element: "불", astro: "양자리 · 화성", num: 4, numMeaning: "4 — 안정된 질서와 기반",
+    kwUp: ["리더십과 안정", "체계와 기반", "책임감"],
+    kwRev: ["유연한 태도", "권한 나누기", "틀의 재정비"],
+    coreUp: "든든한 왕좌에 앉아 질서를 세우는 카드입니다. 명확한 목표와 체계가 있을 때 가장 큰 성과를 냅니다. 주도권을 잡고 기반을 단단히 다져 보세요.",
+    coreRev: "고집을 조금 내려놓고 유연하게 접근하는 것이 좋습니다. 다른 의견을 받아들이면 오히려 더 큰 안정이 찾아옵니다.",
+    topics: {
+      up: {
+        general: "스스로 중심을 잡고 결정하기 좋은 시기입니다. 계획을 세우고 꾸준히 밀고 나가면 좋은 결실이 따릅니다.",
+        work: "관리·조직·책임의 자리가 빛나는 시기입니다. 규칙과 기준을 명확히 하면 팀이 한 방향으로 움직입니다.",
+        money: "자산과 예산을 체계적으로 관리하기 좋은 때입니다. 장부를 정리하고 고정 지출을 점검해 보세요.",
+        love: "든든한 보호자 같은 모습이 매력으로 보입니다. 관계의 기준을 함께 세워 나가면 안정감이 커집니다.",
+        heart: "지금 필요한 것은 흔들리지 않는 중심입니다. 오늘의 목표를 하나 적고 그 자리를 지켜 보세요."
+      },
+      rev: {
+        general: "내 방식만 고집할 필요는 없습니다. 조금만 마음을 열고 주변의 의견을 경청해 보세요.",
+        work: "모든 결정을 혼자 하려면 지치기 쉽습니다. 권한과 역할을 나누면 일이 더 수월해집니다.",
+        money: "지출 기준을 너무 빡빡하게 잡지 않아도 됩니다. 유연한 예산으로 관리하면 지속 가능한 절약이 됩니다.",
+        love: "내 기준을 상대에게 맞추려 하기보다 서로의 차이를 존중해 보세요. 부드러움이 관계의 힘이 됩니다.",
+        heart: "컨트롤하려는 마음을 잠시 내려놓으면 마음이 한결 편안해집니다. 흐름에 맡겨 보는 오늘을 가져 보세요."
+      }
+    },
+    tipUp: "오늘의 목표를 하나 정하고, 해야 할 일 세 가지를 순서대로 적어 보세요.",
+    tipRev: "내가 붙들고 있던 일 중 하나를 다른 사람에게 맡겨 보세요."
+  },
+  {
+    id: 5, roman: "V", ko: "교황", en: "The Hierophant",
+    element: "흙", astro: "황소자리 · 금성", num: 5, numMeaning: "5 — 배움과 전통, 새로운 틀",
+    kwUp: ["배움과 스승", "전통과 신뢰", "좋은 조언"],
+    kwRev: ["나만의 방식", "틀을 넘어서기", "유연한 원칙"],
+    coreUp: "오래 쌓인 지혜와 좋은 가르침을 나누는 카드입니다. 스승이나 선배, 배움의 자리가 큰 도움을 줍니다. 기본을 충실히 따르는 것이 가장 빠른 길입니다.",
+    coreRev: "정해진 방식에서 한 걸음 벗어나 나만의 스타일을 찾는 시기입니다. 원칙은 지키되 방법은 자유롭게 바꿔 보세요.",
+    topics: {
+      up: {
+        general: "좋은 스승이나 멘토의 한마디가 길을 밝혀 주는 시기입니다. 배움에 열려 있으면 뜻밖의 귀한 조언을 얻습니다.",
+        work: "업계의 규칙과 기본기를 탄탄히 다지기 좋은 때입니다. 자격증·교육·선배의 노하우가 큰 자산이 됩니다.",
+        money: "검증된 방식의 저축과 관리가 힘을 발휘합니다. 전문가의 조언을 한 번 구해 보세요.",
+        love: "신뢰와 약속이 관계의 바탕이 되는 시기입니다. 서로의 소개로 이어지는 인연도 좋습니다.",
+        heart: "이미 알고 있지만 실천하지 못했던 지혜를 다시 꺼내 보세요. 꾸준함이 가장 큰 스승입니다."
+      },
+      rev: {
+        general: "남의 기준보다 내가 진짜 원하는 방식에 귀 기울여 보세요. 나만의 길을 만들어도 좋습니다.",
+        work: "기존 방식이 답답하게 느껴지면 새로운 도구나 방법을 시도해 보세요. 작은 변화가 일의 활기를 줍니다.",
+        money: "고정관념이 된 지출이나 구독을 점검해 보세요. 나에게 꼭 필요한 것에만 돈을 쓰면 절약이 쉬워집니다.",
+        love: "주변의 기대 대신 두 사람만의 규칙을 만들어 보세요. 솔직한 대화가 관계를 한층 자유롭고 편안하게 만듭니다.",
+        heart: "“원래 이래”라는 생각을 잠시 내려놓으면 새로운 가능성이 보입니다. 오늘은 다른 방식으로 한 가지를 해 보세요."
+      }
+    },
+    tipUp: "한 번 더 배우고 싶었던 주제의 강좌나 책을 찾아보세요.",
+    tipRev: "늘 하던 방식과 다른 방법으로 오늘의 일을 하나 해 보세요."
+  },
+  {
+    id: 6, roman: "VI", ko: "연인", en: "The Lovers",
+    element: "공기", astro: "쌍둥이자리 · 수성", num: 6, numMeaning: "6 — 선택과 관계, 조화",
+    kwUp: ["사랑과 화합", "가치관의 선택", "진심의 교감"],
+    kwRev: ["선택의 재점검", "자기 마음 확인", "관계의 조율"],
+    coreUp: "두 사람이 하나의 태양 아래 손을 맞잡은 카드입니다. 마음이 통하는 관계와, 진심에 따라 선택하는 용기가 빛을 발합니다. 사랑과 신뢰가 큰 힘이 됩니다.",
+    coreRev: "지나친 기대나 망설임이 선택을 흐릴 수 있는 시기입니다. 내가 진짜 원하는 것이 무엇인지 차분히 확인해 보세요.",
+    topics: {
+      up: {
+        general: "사람과의 인연이 기분 좋게 열리는 시기입니다. 마음이 끌리는 쪽을 믿고 한 걸음 다가가 보세요.",
+        work: "동업·협업·좋은 파트너를 만나기 좋은 때입니다. 서로의 강점을 살리는 조합이 좋은 결과를 만듭니다.",
+        money: "가치 있는 소비와 투자를 고르기 좋은 시기입니다. 내가 무엇을 중요하게 여기는지 기준을 세워 보세요.",
+        love: "운명적인 만남이나 관계의 깊어짐이 기대되는 시기입니다. 솔직한 마음이 두 사람을 더 가깝게 합니다.",
+        heart: "선택 앞에서 마음이 가는 쪽이 답입니다. 두 가지를 비교하기보다 내 진심을 들어 보세요."
+      },
+      rev: {
+        general: "결정을 미루고 있던 일이 있다면 이제 마음을 정리해 보세요. 작은 선택이 다음 흐름을 열어 줍니다.",
+        work: "협업 관계에서 역할과 기대를 분명히 해 두면 좋습니다. 대화로 조율하면 시너지가 살아납니다.",
+        money: "여러 선택지 중 무엇이 나에게 맞는지 신중하게 따져 보세요. 충동보다 가치 기준으로 고르면 좋습니다.",
+        love: "상대와의 기대 차이를 다정하게 이야기해 보세요. 서로를 이해하는 한마디가 관계를 단단하게 합니다.",
+        heart: "타인의 기준이 아닌 내 마음의 소리를 우선해 보세요. 당신의 선택은 충분히 소중합니다."
+      }
+    },
+    tipUp: "마음이 가는 사람에게 따뜻한 감사의 말을 한마디 전해 보세요.",
+    tipRev: "고민 중인 선택지 두 개를 적고, 각각에 대한 마음의 크기를 점수로 매겨 보세요."
+  },
+  {
+    id: 7, roman: "VII", ko: "전차", en: "The Chariot",
+    element: "물", astro: "게자리 · 달", num: 7, numMeaning: "7 — 의지와 전진, 승리",
+    kwUp: ["의지와 추진력", "목표 달성", "빠른 전진"],
+    kwRev: ["방향 재설정", "속도 조절", "내실 다지기"],
+    coreUp: "두 마리 스핑크스를 이끌고 앞으로 나아가는 전차병의 카드입니다. 목표를 정하면 무서운 집중력으로 길을 뚫어 내는 시기입니다. 지금의 추진력은 좋은 결과를 향해 있습니다.",
+    coreRev: "속도보다 방향부터 점검해 보는 것이 좋습니다. 잠시 멈춰 핸들을 다시 잡으면 오히려 더 멀리 갑니다.",
+    topics: {
+      up: {
+        general: "해야 할 일을 밀어붙이기에 좋은 시기입니다. 목표를 하나 정하고 집중하면 빠르게 성과가 보입니다.",
+        work: "경쟁에서 앞서거나 프로젝트를 성공적으로 이끌기 좋은 때입니다. 적극적인 추진력이 빛을 발합니다.",
+        money: "목표한 금액을 향해 꾸준히 달려가기 좋은 시기입니다. 저축 목표를 정해 속도를 내 보세요.",
+        love: "적극적인 표현이 통하는 시기입니다. 마음이 있다면 망설이지 말고 데이트를 제안해 보세요.",
+        heart: "지금의 열정을 믿어 보세요. 하나를 골라 끝까지 밀고 나가는 경험이 자신감을 키워 줍니다."
+      },
+      rev: {
+        general: "서두르다 지치지 않도록 호흡을 조절해 보세요. 쉬어 가는 것도 전진의 일부입니다.",
+        work: "일의 우선순위를 다시 정하고 일정을 조정해 보세요. 속도를 줄이되 방향은 분명히 잡으면 좋습니다.",
+        money: "무리한 목표보다 지속 가능한 계획을 세워 보세요. 조금씩 꾸준히 쌓는 것이 안정적인 결실을 만듭니다.",
+        love: "상대를 앞서 이끌려 하기보다 리듬을 맞춰 보세요. 잠시 기다려 주는 여유가 관계를 부드럽게 합니다.",
+        heart: "조급함이 느껴진다면 잠시 멈춰 숨을 고르세요. 나에게 맞는 속도를 찾는 것이 오늘의 숙제입니다."
+      }
+    },
+    tipUp: "이번 주 목표를 하나 정하고, 오늘 할 수 있는 첫 단계를 바로 실행해 보세요.",
+    tipRev: "밀고 나가던 일정을 잠깐 멈추고 10분 동안 산책하며 호흡을 정리해 보세요."
+  },
+  {
+    id: 8, roman: "VIII", ko: "힘", en: "Strength",
+    element: "불", astro: "사자자리 · 태양", num: 8, numMeaning: "8 — 내면의 힘과 인내",
+    kwUp: ["부드러운 용기", "인내와 자제", "내면의 힘"],
+    kwRev: ["자신을 믿기", "페이스 조절", "감정 달래기"],
+    coreUp: "사자의 입에 손을 가만히 올린 여인의 카드입니다. 강함은 소리 지르는 것이 아니라 부드럽게 다스리는 데서 나옵니다. 꾸준한 용기와 다정한 인내가 어려움을 풀어 줍니다.",
+    coreRev: "나 자신을 너무 몰아붙이지 않아도 됩니다. 힘을 빼고 다정하게 달래 줄 때 오히려 문제가 수월해집니다.",
+    topics: {
+      up: {
+        general: "부드럽지만 단단한 마음가짐이 큰 힘이 되는 시기입니다. 조급해하지 않고 차근차근 해 나가면 이깁니다.",
+        work: "어려운 업무도 끈기 있게 풀어 가면 좋은 결과가 따릅니다. 감정 다스리기가 능력입니다.",
+        money: "꾸준한 절약과 저축이 진짜 실력이 되는 때입니다. 무리하지 않고 지속 가능한 계획을 지켜 보세요.",
+        love: "넓은 마음으로 상대를 이해해 주는 것이 관계를 이끌어 갑니다. 부드러운 말이 가장 강한 힘입니다.",
+        heart: "나는 생각보다 훨씬 강한 사람입니다. 오늘은 자신을 믿고 조금만 더 버텨 보세요."
+      },
+      rev: {
+        general: "지쳐 있을 때는 잠시 쉬어 가는 용기도 필요합니다. 나를 위한 휴식을 계획해 보세요.",
+        work: "혼자서 다 해결하려 하기보다 도움을 요청해 보세요. 있는 힘을 균형 있게 나누면 일이 더 잘 풀립니다.",
+        money: "의지로만 버티기보다 자동이체 같은 시스템의 도움을 받아 보세요. 작은 장치가 꾸준함을 만듭니다.",
+        love: "참고만 있지 말고 솔직하게 마음을 표현해 보세요. 내 감정을 소중히 여기는 것이 관계의 시작입니다.",
+        heart: "자신을 탓하기보다 이미 잘해 온 것을 인정해 주세요. 오늘은 나에게 다정한 한마디를 건네 보세요."
+      }
+    },
+    tipUp: "화가 나려는 순간 세 번 천천히 숨을 쉬어 보세요.",
+    tipRev: "오늘 나를 힘들게 하는 걱정 하나를 종이에 써서 잠시 옆에 내려놓아 보세요."
+  },
+  {
+    id: 9, roman: "IX", ko: "은둔자", en: "The Hermit",
+    element: "흙", astro: "처녀자리 · 수성", num: 9, numMeaning: "9 — 성찰과 지혜, 안내자",
+    kwUp: ["성찰과 지혜", "조용한 집중", "내면의 등불"],
+    kwRev: ["바깥으로 나오기", "도움 받기", "시야 넓히기"],
+    coreUp: "손에 등불을 들어 산길을 비추는 은둔자의 카드입니다. 잠시 멈춰 혼자만의 시간을 가지면 그동안 보이지 않던 답이 등불처럼 떠오릅니다.",
+    coreRev: "혼자 고민하기보다 주변의 도움을 받아 보는 시기입니다. 마음을 열고 사람들을 만나면 새로운 길이 보입니다.",
+    topics: {
+      up: {
+        general: "정리와 성찰이 필요한 시기입니다. 하루 십 분이라도 혼자만의 조용한 시간을 가져 보세요.",
+        work: "깊이 있는 전문성이 빛을 발합니다. 차분히 집중하면 어려운 문제도 해결의 실마리가 보입니다.",
+        money: "지출을 하나씩 꼼꼼히 들여다보기 좋은 때입니다. 필요 없는 구독을 정리하면 든든한 여유가 생깁니다.",
+        love: "서로의 공간을 존중해 주는 것이 관계를 깊게 만듭니다. 조용한 시간이 마음을 더 단단하게 합니다.",
+        heart: "답은 바깥이 아닌 내 안에 있습니다. 오늘은 잠시 조용히 나와 대화하는 시간을 가져 보세요."
+      },
+      rev: {
+        general: "혼자만의 시간이 길어지지 않도록 하세요. 소소한 바깥 활동이 기분을 밝혀 줍니다.",
+        work: "혼자 해결하지 말고 동료나 선배의 조언을 구해 보세요. 함께 나누면 길이 넓어집니다.",
+        money: "혼자 판단하기 어려운 금전 문제는 전문가 상담을 받아 보세요. 든든한 안내가 큰 도움이 됩니다.",
+        love: "마음을 닫고 혼자만 있지 말고 먼저 연락해 보세요. 다가가는 한 걸음이 관계를 따뜻하게 합니다.",
+        heart: "생각이 너무 깊어지면 가벼운 산책이나 수다가 약이 됩니다. 오늘은 바깥 공기를 쐬어 보세요."
+      }
+    },
+    tipUp: "오늘 10분 동안 휴대폰을 내려놓고 조용히 생각을 정리해 보세요.",
+    tipRev: "궁금했던 점을 아는 사람에게 오늘 한 번 물어보세요."
+  },
+  {
+    id: 10, roman: "X", ko: "운명의 수레바퀴", en: "Wheel of Fortune",
+    element: "불", astro: "사수자리 · 목성", num: 10, numMeaning: "10 — 순환과 전환점",
+    kwUp: ["좋은 전환점", "행운의 순환", "흐름 타기"],
+    kwRev: ["흐름 정비", "타이밍 조율", "내실 다지기"],
+    coreUp: "여덟 살 수레바퀴가 힘차게 돌아가는 카드입니다. 멈춰 있던 일이 새로운 국면으로 바뀌는 전환점이 찾아옵니다. 흐름을 잘 타면 행운이 한층 커집니다.",
+    coreRev: "변화가 더디게 느껴질 때는 바퀴를 정비하는 시간입니다. 지금의 자리를 단단히 다지면 다음 순환에서 크게 움직입니다.",
+    topics: {
+      up: {
+        general: "뜻밖의 좋은 기회가 굴러 들어오는 시기입니다. 변화가 보이면 겁내지 말고 유연하게 몸을 실어 보세요.",
+        work: "일의 국면이 바뀌거나 새로운 기회가 찾아옵니다. 준비된 사람에게 행운이 따르니 호시탐탐 기회를 살펴보세요.",
+        money: "예상치 못한 수입이나 좋은 거래가 찾아올 수 있습니다. 기회가 오면 빠르게 검토해 보세요.",
+        love: "인연의 흐름이 새롭게 돌아가는 시기입니다. 우연한 만남이 좋은 관계로 이어질 수 있으니 즐겁게 응해 보세요.",
+        heart: "변화는 성장의 신호입니다. 지금의 흐름을 믿고 한 걸음 더 나아가 보세요."
+      },
+      rev: {
+        general: "흐름이 잠시 멈춘 듯 느껴져도 준비의 시간입니다. 서두르지 않으면 좋은 타이밍이 다시 옵니다.",
+        work: "일정이 바뀌거나 계획이 지연되더라도 조급해하지 마세요. 다시 점검하는 사이 더 좋은 기회가 옵니다.",
+        money: "큰 지출이나 계약은 하루만 더 검토해 보세요. 타이밍을 조율하면 더 유리한 조건을 만납니다.",
+        love: "관계가 정체되어 보여도 잠시 호흡을 조절해 보세요. 서로의 리듬을 맞추는 시간이 필요합니다.",
+        heart: "변화를 서두르지 않아도 괜찮습니다. 오늘은 지금 있는 자리에서 할 수 있는 작은 일에 집중해 보세요."
+      }
+    },
+    tipUp: "오늘 새로운 제안이 오면 일단 들어 보고 열린 마음으로 대답해 보세요.",
+    tipRev: "미뤄 둔 결정 하나를 오늘 다시 꺼내 조건을 점검해 보세요."
+  },
+  {
+    id: 11, roman: "XI", ko: "정의", en: "Justice",
+    element: "공기", astro: "천칭자리 · 금성", num: 11, numMeaning: "11 — 균형과 공정한 판단",
+    kwUp: ["공정과 균형", "객관적 판단", "책임과 성과"],
+    kwRev: ["균형 회복", "유연한 판단", "상대 입장 살피기"],
+    coreUp: "한 손에는 저울, 한 손에는 검을 든 정의의 카드입니다. 감정이 아닌 사실과 원칙으로 판단할 때 가장 공정하고 든든한 결과가 나옵니다. 노력한 만큼 공정한 보상이 따릅니다.",
+    coreRev: "한쪽으로 기울어진 균형을 다시 맞추는 시기입니다. 나와 상대의 입장을 함께 살피면 공정한 답이 보입니다.",
+    topics: {
+      up: {
+        general: "판단이 또렷해지고 매사가 공정하게 풀리는 시기입니다. 원칙을 지키면 신뢰가 쌓입니다.",
+        work: "계약·규정·평가 등이 공정하게 진행됩니다. 기준을 분명히 하고 기록을 남겨 두면 유리합니다.",
+        money: "정산과 세금, 가계부 정리에 좋은 시기입니다. 숫자를 투명하게 정리하면 재물운이 안정됩니다.",
+        love: "서로 주고받는 마음의 균형이 중요합니다. 공평함을 넘어 다정함까지 더해 보세요.",
+        heart: "감정과 사실을 나누어 바라보면 결정이 쉬워집니다. 오늘은 객관적으로 한 번 적어 보세요."
+      },
+      rev: {
+        general: "내 편견이 없는지 한 번 돌아보는 시기입니다. 다른 관점에서 보면 답이 달라질 수 있습니다.",
+        work: "규칙만큼이나 사람의 사정도 살펴보세요. 유연한 판단이 팀을 더 크게 움직입니다.",
+        money: "미뤄 둔 정산이나 작은 돈도 지금 정리해 두면 마음이 편해집니다. 한쪽만 손해 보는 거래는 조정해 보세요.",
+        love: "상대의 입장을 먼저 헤아려 보세요. 공평함과 배려 사이에서 둘 다 만족할 답을 찾을 수 있습니다.",
+        heart: "완벽하게 공정하려 애쓰지 않아도 됩니다. 오늘은 나와 다른 사람 모두를 너그럽게 봐 주세요."
+      }
+    },
+    tipUp: "오늘 결정할 일을 “사실”과 “감정” 두 칸으로 나누어 적어 보세요.",
+    tipRev: "한 번 손해 봤다고 느낀 일은 상대 입장에서 다시 생각해 보세요."
+  },
+  {
+    id: 12, roman: "XII", ko: "매달린 사람", en: "The Hanged Man",
+    element: "물", astro: "물고기자리 · 해왕성", num: 12, numMeaning: "12 — 시각 전환과 내려놓음",
+    kwUp: ["새로운 시각", "지혜로운 멈춤", "내려놓음"],
+    kwRev: ["미루던 일 시작", "결정에 움직임 주기", "틀 벗어나기"],
+    coreUp: "거꾸로 매달려 세상을 다른 각도로 바라보는 카드입니다. 잠시 멈추고 관점을 바꾸면 오히려 새로운 해법과 깨달음이 찾아옵니다. 기다림이 지혜로 바뀌는 시기입니다.",
+    coreRev: "멈춰 있던 일에 작은 움직임을 주기 좋은 시기입니다. 미루던 결정 하나를 지금 내려놓으면 길이 열립니다.",
+    topics: {
+      up: {
+        general: "잠시 멈추고 다른 각도에서 보면 답이 보입니다. 오늘은 일부러 여유를 만들어 보세요.",
+        work: "막힌 문제가 관점을 바꾸면 풀립니다. 동료에게 조언을 구하거나 전혀 다른 접근을 시도해 보세요.",
+        money: "소비의 관점을 바꿔 보는 시기입니다. 쓸 것을 줄이는 대신 꼭 필요한 곳에 투자해 보세요.",
+        love: "상대의 입장에서 한 번 바라봐 주세요. 이해의 폭이 넓어지면 관계가 한층 편안해집니다.",
+        heart: "멈춤은 뒤처짐이 아닌 준비입니다. 오늘은 마음의 여유를 가지고 하루를 보내 보세요."
+      },
+      rev: {
+        general: "지체된 일이 있다면 이제 첫걸음을 옮겨 보세요. 작은 행동 하나가 정체를 깹니다.",
+        work: "미루던 업무 하나를 오늘 먼저 처리해 보세요. 움직이면 생각보다 수월하게 풀립니다.",
+        money: "미뤄 둔 정산이나 청구가 있다면 지금 처리해 보세요. 정리만으로도 홀가분해집니다.",
+        love: "망설이던 표현을 오늘 가볍게 건네 보세요. 작은 고백이 관계에 새로운 활기를 줍니다.",
+        heart: "정체된 기분이 들면 자리를 옮기거나 산책을 해 보세요. 몸을 움직이면 마음도 움직입니다."
+      }
+    },
+    tipUp: "오늘 고민을 한 장에 적고, 상대의 입장에서 한 줄 답을 써 보세요.",
+    tipRev: "미뤄 두었던 일 하나에 10분만 써 보세요."
+  },
+  {
+    id: 13, roman: "XIII", ko: "죽음", en: "Death",
+    element: "물", astro: "전갈자리 · 명왕성", num: 13, numMeaning: "13 — 정리와 새로운 탄생",
+    kwUp: ["새로운 전환", "낡은 방식 정리", "재탄생"],
+    kwRev: ["변화의 속도 조절", "미련 정리", "점진적 전환"],
+    coreUp: "지평선 위로 새 해가 떠오르는 카드입니다. 오래된 방식과 낡은 습관을 정리하면 그 자리에 새로운 시작이 싹틉니다. 끝이 아니라 더 좋은 다음 장으로 넘어가는 전환점입니다.",
+    coreRev: "잠시 변화의 속도를 늦추고 정리하는 시간입니다. 천천히 내려놓아도 괜찮고, 작은 정리 하나가 새로운 문을 엽니다.",
+    topics: {
+      up: {
+        general: "오래 끌어온 일을 정리하고 새 출발을 준비하는 시기입니다. 책상과 마음을 함께 비워 보시면 기분 좋은 변화가 시작됩니다.",
+        work: "낡은 방식에서 벗어나 새로운 시스템으로 옮겨 갈 좋은 기회입니다. 정리와 개선이 성과로 이어집니다.",
+        money: "불필요한 지출과 구독을 정리하면 새로운 수입의 자리가 생깁니다. 가계부를 새로 시작해 보세요.",
+        love: "관계가 한 단계 더 깊어지는 전환점입니다. 낡은 오해를 정리하면 두 사람 사이에 신선한 설렘이 자랍니다.",
+        heart: "지금 마음에 들지 않는 습관 하나를 내려놓아 보세요. 작은 정리가 큰 자유를 줍니다."
+      },
+      rev: {
+        general: "변화를 서두르기보다 천천히 준비해도 괜찮습니다. 작은 변화부터 시작하면 부담이 줄어듭니다.",
+        work: "갑작스러운 변화보다 점진적인 개선이 더 오래갑니다. 한 가지 업무 방식만 바꿔 보세요.",
+        money: "오래된 지출 습관을 한 번에 고치려 하지 말고 한 항목씩 정리해 보세요. 꾸준함이 이깁니다.",
+        love: "지난 일에 대한 미련을 조금씩 내려놓아 보세요. 두 사람이 지금 이 순간에 집중하면 관계가 따뜻해집니다.",
+        heart: "변화가 두렵게 느껴진다면 한 걸음만 내디뎌 보세요. 오늘은 작은 정리 하나면 충분합니다."
+      }
+    },
+    tipUp: "오늘 서랍이나 가방 속에서 안 쓰는 물건 세 가지를 정리해 보세요.",
+    tipRev: "바꾸고 싶은 습관 하나를 골라 오늘은 5분만 해 보세요."
+  },
+  {
+    id: 14, roman: "XIV", ko: "절제", en: "Temperance",
+    element: "불", astro: "사수자리 · 목성", num: 14, numMeaning: "14 — 절제와 균형의 연금술",
+    kwUp: ["균형과 조화", "알맞은 절제", "부드러운 치유"],
+    kwRev: ["균형 찾기", "서두르지 않기", "생활 리듬 정비"],
+    coreUp: "두 성배 사이로 물을 부드럽게 옮겨 담는 천사의 카드입니다. 서로 다른 요소를 알맞게 섞어 최적의 균형을 만드는 시기입니다. 꾸준하고 차분한 조율이 좋은 결과를 만들어 냅니다.",
+    coreRev: "리듬이 흐트러졌다면 다시 균형을 잡아 보세요. 무리하지 않고 알맞은 속도를 찾으면 건강과 일 모두 안정됩니다.",
+    topics: {
+      up: {
+        general: "균형 잡힌 하루가 행운을 부르는 시기입니다. 일과 휴식, 사람과 나 사이의 균형을 맞춰 보세요.",
+        work: "여러 업무를 알맞게 조율하기 좋은 때입니다. 협업과 조율이 빛을 발하며 좋은 평판이 쌓입니다.",
+        money: "수입과 지출의 균형이 안정되는 시기입니다. 알맞은 저축 비율을 정하면 마음이 든든해집니다.",
+        love: "두 사람의 온도를 맞춰 가는 시기입니다. 서로의 리듬을 존중하면 관계가 오래 건강하게 갑니다.",
+        heart: "마음의 온도를 알맞게 조절해 보세요. 차분한 호흡과 규칙적인 생활이 좋은 기운을 만듭니다."
+      },
+      rev: {
+        general: "무리한 일정이 있다면 우선순위를 조정해 보세요. 적당히 덜어 내는 것이 지속의 비결입니다.",
+        work: "일과 휴식의 경계를 분명히 해 보세요. 제때 쉬는 것이 오히려 업무 효율을 높입니다.",
+        money: "과한 지출과 과한 절약 사이의 균형을 찾아 보세요. 나를 위한 적당한 투자도 필요합니다.",
+        love: "감정의 기복이 느껴지면 잠시 숨을 고르고 대화해 보세요. 차분한 조율이 관계를 안정시킵니다.",
+        heart: "생활 리듬(수면·식사·운동)부터 고르게 만들면 마음도 편안해집니다. 오늘은 일찍 잠자리에 들어 보세요."
+      }
+    },
+    tipUp: "오늘 물을 자주 마시고 10분 정도 산책하며 호흡을 고르게 해 보세요.",
+    tipRev: "오늘 밤 잠드는 시간을 평소보다 30분 앞당겨 보세요."
+  },
+  {
+    id: 15, roman: "XV", ko: "악마", en: "The Devil",
+    element: "흙", astro: "염소자리 · 토성", num: 15, numMeaning: "15 — 집착 점검, 자유로운 선택",
+    kwUp: ["매력과 열정", "현실적 열망", "놀라운 집중력"],
+    kwRev: ["습관 점검과 돌파", "자유 회복", "건강한 경계"],
+    coreUp: "다섯 갈래 별과 사슬을 통해 “나를 묶고 있는 것”을 비춰 주는 카드입니다. 강한 끌림과 열정은 좋은 에너지가 되며, 내가 이끄는 습관과 욕구를 반듯하게 다스리면 놀라운 집중력이 됩니다.",
+    coreRev: "오래된 습관이나 고정관념에서 벗어나 자유로워지는 시기입니다. 사슬은 생각보다 느슨하니 오늘 한 가지부터 놓아 주세요.",
+    topics: {
+      up: {
+        general: "하고 싶은 일에 대한 열정이 강해지는 시기입니다. 그 에너지를 좋은 목표에 집중해 보시면 멋진 결과가 납니다.",
+        work: "성과와 보상에 대한 의욕이 커집니다. 적당한 욕심을 동기부여로 삼되, 일과 삶의 균형도 챙기세요.",
+        money: "돈을 버는 것과 소비하는 것 모두에 관심이 커지는 시기입니다. 충동 구매 대신 계획된 소비를 권해 드립니다.",
+        love: "강한 끌림과 매력이 빛나는 시기입니다. 집착보다 자유로운 사랑을 택할 때 관계가 더 즐거워집니다.",
+        heart: "나를 반복해서 힘들게 하는 습관 하나를 알아채기 좋은 때입니다. 바꿀 수 있다고 믿는 것부터 시작하세요."
+      },
+      rev: {
+        general: "꽉 쥐고 있던 것을 놓으면 오히려 가벼워집니다. 오늘은 미련을 하나 내려놓아 보세요.",
+        work: "일을 지나치게 붙잡고 있다면 시간 경계를 정해 보세요. 정해진 시간에 집중하고 일과를 마치면 효율이 올라갑니다.",
+        money: "무의식적인 지출 습관을 점검하기 좋은 시기입니다. 구독·간식 지출을 확인하면 뜻밖의 절약이 됩니다.",
+        love: "집착이나 의심 대신 신뢰를 선택해 보세요. 내 감정을 스스로 돌보면 관계가 한층 자유로워집니다.",
+        heart: "“이제 그만” 하고 정한 습관을 오늘부터 하루만 쉬어 보세요. 작은 성공이 자신감을 줍니다."
+      }
+    },
+    tipUp: "오늘의 열정을 쓸 목표 하나를 적고, 그 일에만 집중해 보세요.",
+    tipRev: "나를 족쇄처럼 붙드는 습관 하나를 하루만 쉬어 보세요."
+  },
+  {
+    id: 16, roman: "XVI", ko: "탑", en: "The Tower",
+    element: "불", astro: "양자리 · 화성", num: 16, numMeaning: "16 — 낡은 구조의 해체와 돌파",
+    kwUp: ["맑아지는 시야", "새로운 기반", "용기 있는 돌파"],
+    kwRev: ["조용한 재정비", "내면의 업그레이드", "우선순위 정리"],
+    coreUp: "번개 한 줄기로 낡은 탑의 마무리를 장식하고, 그 너머로 맑은 별이 빛나는 카드입니다. 오래된 틀을 내려놓는 순간 더 단단하고 자유로운 새 기반이 보입니다. 곧 반짝이는 돌파구가 열립니다.",
+    coreRev: "겉으로 요란하지 않아도 내면에서 조용히 일어나는 변화의 시기입니다. 우선순위를 다시 정리하면 안정감과 새로운 아이디어가 함께 옵니다.",
+    topics: {
+      up: {
+        general: "낡은 방식에서 벗어나 새롭게 태어나는 전환점입니다. 변화를 두려워하지 말고 새로운 방향을 시도해 보세요.",
+        work: "오래된 업무 방식이나 틀을 깨고 더 나은 방법으로 바꾸기 좋은 시기입니다. 개선이 돌파구가 됩니다.",
+        money: "낡은 지출 구조나 부담을 정리하면 새로운 재정 계획이 보입니다. 작은 구조 개선이 큰 여유를 만듭니다.",
+        love: "오래된 오해가 풀리고 두 사람의 관계가 더 투명해지는 시기입니다. 솔직한 대화가 새 출발이 됩니다.",
+        heart: "마음속 낡은 생각을 한 번에 비워 내고 가벼워질 수 있는 기회입니다. 오늘은 큰 것부터 정리해 보세요."
+      },
+      rev: {
+        general: "변화를 서두르지 않아도 됩니다. 조용히 계획을 다듬고 준비하는 시간이 다음 도약을 만듭니다.",
+        work: "급하게 바꾸기보다 하나씩 개선해 보세요. 내부를 단단히 다지면 곧 좋은 기회가 찾아옵니다.",
+        money: "무리한 변화보다 한 항목씩 점검해 보세요. 생활 속 작은 구조 개선이 꾸준한 효과를 냅니다.",
+        love: "큰 사건 없이도 조금씩 관계를 돌보는 것이 좋습니다. 작은 대화가 신뢰를 쌓아 올립니다.",
+        heart: "자신을 다그치지 말고 천천히 변화를 받아들이세요. 오늘은 마음의 우선순위 세 가지를 적어 보세요."
+      }
+    },
+    tipUp: "오늘 고쳐 보고 싶었던 방식 하나를 새롭게 시도해 보세요.",
+    tipRev: "이번 주 할 일을 세 가지로만 추려 종이에 적어 보세요."
+  },
+  {
+    id: 17, roman: "XVII", ko: "별", en: "The Star",
+    element: "공기", astro: "물병자리 · 천왕성", num: 17, numMeaning: "17 — 희망과 영감, 치유",
+    kwUp: ["희망과 치유", "영감과 평화", "맑은 자신감"],
+    kwRev: ["자신감 회복", "작은 희망 키우기", "마음의 휴식"],
+    coreUp: "밤하늘의 큰 별과 일곱 별이 길을 비춰 주는 카드입니다. 오랜 노력 끝에 마음이 편안해지고, 다음 단계를 향한 희망이 잔잔히 차오릅니다. 지금의 평온함이 곧 큰 힘입니다.",
+    coreRev: "잠시 자신감이 흐려질 수 있지만, 마음의 불빛은 여전히 꺼지지 않았습니다. 작은 목표 하나를 이루며 기운을 회복해 보세요.",
+    topics: {
+      up: {
+        general: "마음이 맑아지고 좋은 기운이 머무는 시기입니다. 하고 싶은 바를 떠올리며 미래를 설계해 보세요.",
+        work: "새로운 아이디어와 인정이 찾아오는 시기입니다. 재능을 꼭 활용해 보시면 좋은 평판이 따라옵니다.",
+        money: "장기적인 목표를 세우기 좋은 때입니다. 꾸준히 모으면 먼 훗날 큰 밑거름이 됩니다.",
+        love: "마음이 편안하고 따뜻하게 통하는 시기입니다. 서로를 있는 그대로 인정해 주면 깊은 신뢰가 자랍니다.",
+        heart: "마음의 휴식이 필요한 때입니다. 오늘 밤 별을 보거나 좋아하는 음악으로 마음을 위로해 보세요."
+      },
+      rev: {
+        general: "자신감이 조금 떨어졌다면 자책하지 마세요. 작은 성취 하나로 기분을 다시 올려 보세요.",
+        work: "큰 목표가 부담스럽다면 작은 성과부터 쌓아 보세요. 하나씩 이루다 보면 기운이 살아납니다.",
+        money: "멀리 있는 목표보다 이번 달의 작은 저축 목표를 정해 보세요. 작은 실천이 자신감을 키웁니다.",
+        love: "기대를 낮추고 현재의 행복을 보세요. 소소한 순간이 관계의 빛을 더해 줍니다.",
+        heart: "나를 믿는 마음을 천천히 다시 키워 보세요. 오늘 잘한 일 세 가지를 적어 보는 것부터 시작하세요."
+      }
+    },
+    tipUp: "오늘 밤 하늘을 한 번 올려다보고, 이루고 싶은 바를 하나 적어 보세요.",
+    tipRev: "오늘 스스로에게 “잘하고 있어”라고 말해 주세요."
+  },
+  {
+    id: 18, roman: "XVIII", ko: "달", en: "The Moon",
+    element: "물", astro: "물고기자리 · 달", num: 18, numMeaning: "18 — 직관과 상상력",
+    kwUp: ["상상력과 직관", "섬세한 감수성", "창조적 꿈"],
+    kwRev: ["안개 걷히기", "마음의 정리", "진실을 보는 시야"],
+    coreUp: "달빛 아래 길과 물결이 은은하게 빛나는 카드입니다. 보이지 않는 것을 느끼는 감수성이 유난히 예민해지고, 상상력이 좋은 아이디어로 피어납니다. 직관을 믿고 한 걸음씩 걸어가 보세요.",
+    coreRev: "흐릿하던 안개가 점차 걷히며 상황이 또렷해지는 시기입니다. 궁금한 점은 질문하고 확인하면 마음이 편안해집니다.",
+    topics: {
+      up: {
+        general: "섬세한 감각이 빛나는 시기입니다. 느낌이 좋은 쪽을 밀어 보되, 중요한 결정은 한 번 더 확인해 보세요.",
+        work: "창의적인 아이디어가 샘솟는 시기입니다. 상상한 것을 메모해 두었다가 구체화해 보세요.",
+        money: "지출 내역을 한 번 더 확인해 보는 것이 좋습니다. 모르는 새 나가는 돈을 점검하면 알뜰한 여유가 생깁니다.",
+        love: "상대의 마음을 섬세하게 읽을 수 있는 시기입니다. 추측만 하기보다 다정하게 물어보면 관계가 깊어집니다.",
+        heart: "꿈과 상상이 풍부해지는 때입니다. 오늘 떠오른 생각을 일기처럼 적어 보세요."
+      },
+      rev: {
+        general: "헷갈리던 일이 서서히 정리되는 시기입니다. 의심하기보다 직접 확인해 보세요.",
+        work: "불분명했던 정보가 명확해집니다. 문서나 일정을 한 번 더 확인하면 실수를 줄입니다.",
+        money: "모호했던 조건이 또렷해지는 때입니다. 계약서·영수증을 꼼꼼히 확인해 보세요.",
+        love: "오해가 풀리고 마음이 통하는 순간이 옵니다. 솔직한 대화가 안개를 걷어 줍니다.",
+        heart: "복잡했던 감정이 정리되며 마음이 맑아집니다. 오늘은 마음속 이야기를 신뢰하는 사람과 나눠 보세요."
+      }
+    },
+    tipUp: "오늘 떠오른 아이디어나 꿈을 메모해 보세요.",
+    tipRev: "궁금한 점 하나를 직접 확인해 보세요. 확인만으로 마음이 편안해집니다."
+  },
+  {
+    id: 19, roman: "XIX", ko: "태양", en: "The Sun",
+    element: "불", astro: "사자자리 · 태양", num: 19, numMeaning: "19 — 기쁨과 성취, 활력",
+    kwUp: ["기쁨과 성취", "활기찬 에너지", "자신감"],
+    kwRev: ["기쁨 되찾기", "여유와 휴식", "내면의 햇살"],
+    coreUp: "열두 줄기 햇살이 온 세상을 환하게 비추는 카드입니다. 노력의 결실이 기쁨으로 피어나고, 주변에 밝은 기운이 가득합니다. 자신감 있게 나아가면 좋은 일이 이어집니다.",
+    coreRev: "잠시 구름이 끼어 기분이 가라앉을 수 있지만, 햇살은 언제나 그 자리에 있습니다. 가벼운 즐거움 하나로 기분을 다시 밝혀 보세요.",
+    topics: {
+      up: {
+        general: "가장 밝고 활기찬 시기입니다. 좋아하는 사람과 시간을 보내며 기쁨을 나눠 보세요.",
+        work: "성과가 인정받고 기분 좋은 결과가 따옵니다. 자신감을 가지고 발표하거나 도전해 보세요.",
+        money: "노력한 만큼 기분 좋은 수입이 따릅니다. 성과를 축하하며 적절한 보상도 해 주세요.",
+        love: "밝은 웃음과 자신감이 매력으로 빛납니다. 함께하는 시간이 더없이 즐거운 시기입니다.",
+        heart: "마음이 환해지고 활력이 넘칩니다. 오늘은 좋아하는 것을 하며 기분 좋게 보내 보세요."
+      },
+      rev: {
+        general: "잠시 기운이 처질 때는 햇빛을 쐬고 가볍게 몸을 움직여 보세요. 금세 기분이 좋아집니다.",
+        work: "결과가 조금 늦게 보이더라도 너무 조급해하지 마세요. 자신의 페이스를 되찾으면 성과가 따라옵니다.",
+        money: "지출을 조금만 더 아껴 보세요. 작은 절약이 모여 다시 기분 좋은 여유를 만듭니다.",
+        love: "상대에게 기대하는 만큼 표현도 함께 나눠 보세요. 즐거운 계획 하나가 관계의 온도를 올립니다.",
+        heart: "웃을 일을 하나 만들어 보세요. 오늘은 나를 기쁘게 하는 작은 선택이 좋은 약이 됩니다."
+      }
+    },
+    tipUp: "오늘 좋아하는 사람에게 웃으며 인사하고, 기분 좋은 일 하나를 함께 나눠 보세요.",
+    tipRev: "5분이라도 창가에서 햇살을 쬐며 기지개를 켜 보세요."
+  },
+  {
+    id: 20, roman: "XX", ko: "심판", en: "Judgement",
+    element: "불", astro: "명왕성 · 물", num: 20, numMeaning: "20 — 각성과 새로운 부름",
+    kwUp: ["각성과 부활", "새로운 부름", "성장의 기회"],
+    kwRev: ["내면의 소리 듣기", "천천히 정리", "자신을 용서하기"],
+    coreUp: "천사의 나팔 소리와 함께 새로운 부름이 울려 퍼지는 카드입니다. 지난 경험이 밑거름이 되어 더 큰 도약의 기회가 찾아옵니다. 지금이 오래 미뤄 둔 꿈을 다시 꺼내기 좋은 때입니다.",
+    coreRev: "바깥의 목소리보다 내 안의 소리에 귀 기울여 보세요. 서두르지 않고 정리하면 분명한 방향이 보입니다.",
+    topics: {
+      up: {
+        general: "좋은 소식이나 새로운 기회가 찾아오는 시기입니다. 그동안의 경험을 자신 있게 펼쳐 보세요.",
+        work: "승진·평가·새 프로젝트 등 한 단계 도약할 기회가 열립니다. 준비한 것을 보여 주면 좋은 결과가 따릅니다.",
+        money: "지난 노력의 결실이 돌아오는 시기입니다. 새로운 수입원을 검토해 보기에도 좋습니다.",
+        love: "관계가 한 단계 성숙해지는 시기입니다. 과거의 오해를 내려놓고 다시 시작하면 더 깊어집니다.",
+        heart: "오래 미뤄 둔 꿈이 다시 불러오는 소리가 들립니다. 오늘 한 걸음만 그쪽으로 가 보세요."
+      },
+      rev: {
+        general: "큰 결정을 내리기 전에 내면의 소리를 한 번 더 들어 보세요. 오늘은 조용히 정리하는 시간이 좋습니다.",
+        work: "주변의 평가에 너무 흔들리지 말고 자신의 기준을 세워 보세요. 천천히 다듬으면 더 좋은 결과가 옵니다.",
+        money: "과거의 지출을 돌아보며 나를 탓하지 마세요. 오늘부터 다시 계획하면 충분합니다.",
+        love: "지난 관계의 아픔을 조금씩 내려놓아 보세요. 자신을 용서할 때 새로운 인연이 열립니다.",
+        heart: "스스로를 너그럽게 용서해 주세요. 오늘은 “잘하고 있어”라는 말을 나에게 건네 보세요."
+      }
+    },
+    tipUp: "오늘 다시 해 보고 싶었던 일 하나를 적고, 이번 주에 할 작은 단계를 정해 보세요.",
+    tipRev: "지난 일 중 나를 탓했던 것 하나를 떠올리고 “그때는 그럴 수 있었어”라고 말해 보세요."
+  },
+  {
+    id: 21, roman: "XXI", ko: "세계", en: "The World",
+    element: "흙", astro: "황소자리 · 토성", num: 21, numMeaning: "21 — 통합과 완성",
+    kwUp: ["완성과 성취", "통합과 조화", "새로운 세계"],
+    kwRev: ["마무리 점검", "다음 여정 준비", "나만의 완성"],
+    coreUp: "월계관 안에서 자유롭게 춤추는 카드입니다. 하나의 큰 순환이 아름답게 마무리되고, 그 경험이 단단한 통합으로 남습니다. 지금의 성취를 축하하며 다음 세계로 나아갈 때입니다.",
+    coreRev: "마무리해야 할 작은 일들을 점검하고 다음 여정을 준비하는 시기입니다. 나만의 속도로 완성해 가도 충분히 훌륭합니다.",
+    topics: {
+      up: {
+        general: "큰 성취와 완성의 기운이 가득한 시기입니다. 그동안의 노력을 축하하고 다음 목표를 그려 보세요.",
+        work: "프로젝트가 성공적으로 마무리되고 능력을 인정받습니다. 다음 단계의 계획을 세우기 좋은 때입니다.",
+        money: "목표했던 금액이 완성되는 시기입니다. 성취를 기념하되 다음 재정 계획도 함께 세워 보세요.",
+        love: "관계가 안정과 완성에 이르는 시기입니다. 함께 먼 미래를 이야기해 보기 좋습니다.",
+        heart: "나 자신을 온전히 받아들이게 되는 시기입니다. 지금까지 걸어온 길을 스스로 칭찬해 주세요."
+      },
+      rev: {
+        general: "끝맺음을 조금 더 다듬으면 더 완벽해집니다. 마무리할 일 하나를 오늘 정리해 보세요.",
+        work: "마무리 단계에서 세부 사항을 한 번 더 확인해 보세요. 작은 점검이 완성도를 높입니다.",
+        money: "정산할 항목이나 미뤄 둔 일을 정리해 보세요. 깔끔한 마무리가 다음 수입을 부릅니다.",
+        love: "두 사람 사이 마무리할 이야기가 있다면 부드럽게 꺼내 보세요. 완전한 소통이 관계를 완성합니다.",
+        heart: "아직 부족하다고 느끼지 않아도 됩니다. 오늘 이루고 있는 것들을 하나씩 세어 보세요."
+      }
+    },
+    tipUp: "최근에 이룬 성취 하나를 떠올리고 스스로에게 작은 선물을 준비해 보세요.",
+    tipRev: "끝내지 못한 작은 일 하나를 10분 안에 마무리해 보세요."
+  }
+];
+
+/* ==========================================================================
+   아르카나 리딩 룸 — 앱 로직
+   - 외부 요청 0 (모든 그림은 인라인 SVG sprite)
+   - 저장: 항목별 개별 localStorage 키 + try/catch
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- 작은 도우미 ---------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const LS = {
+    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } },
+    remove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } },
+    keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
+  };
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function fmtDate(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) return "";
+    return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+
+  const ORN_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>';
+  const TIP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.1L22 12l-7.6 2.9L12 22l-2.4-7.1L2 12l7.6-2.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>';
+
+  /* ---------- 배열법 · 주제 ---------- */
+  const SPREADS = [
+    { id: "one", name: "원카드", count: 1, sub: "오늘의 핵심 메시지", positions: ["오늘의 메시지"] },
+    { id: "three", name: "쓰리카드", count: 3, sub: "과거 · 현재 · 미래", positions: ["과거", "현재", "미래"] },
+    { id: "five", name: "파이브카드", count: 5, sub: "상황 · 장애 · 잠재력 · 조언 · 결과", positions: ["상황", "장애", "잠재력", "조언", "결과"] }
+  ];
+  const getSpread = (id) => SPREADS.find((s) => s.id === id) || SPREADS[1];
+  const getTopic = (id) => TOPICS.find((t) => t.id === id) || TOPICS[0];
+  const bandOf = (num) => (BANDS.find((b) => num >= b.range[0] && num <= b.range[1]) || BANDS[BANDS.length - 1]).id;
+
+  /* ---------- 설정 (항목별 개별 키) ---------- */
+  const SET_KEYS = {
+    mode: "tarot.v1.set.mode",
+    brand: "tarot.v1.set.brand",
+    footer: "tarot.v1.set.footer",
+    ctaTitle: "tarot.v1.set.ctaTitle",
+    ctaDesc: "tarot.v1.set.ctaDesc",
+    phone: "tarot.v1.set.phone",
+    email: "tarot.v1.set.email",
+    url: "tarot.v1.set.url"
+  };
+  const DEFAULT_FOOTER = "본 리딩은 전통 타로 상징에 기반한 자기 성찰·흥미용 콘텐츠이며, 중요한 결정의 전문적 자문을 대체하지 않습니다.";
+  /* 프리셋 2종 — 기본은 'jp' (제안메일 수신자용), 'general'은 중립 일반 고객용 */
+  const PRESETS = {
+    jp: {
+      mode: "jp",
+      brand: "JP스튜디오",
+      footer: DEFAULT_FOOTER,
+      ctaTitle: "더 궁금한 점이 있으신가요?",
+      ctaDesc: "제안서 내용이나 진행 방법이 궁금하시면 전화·이메일로 편하게 문의해 주세요.",
+      phone: "010-4275-5586",
+      email: "uhcho0013@daum.net",
+      url: ""
+    },
+    general: {
+      mode: "general",
+      brand: "아르카나 리딩 룸",
+      footer: DEFAULT_FOOTER,
+      ctaTitle: "리딩이 마음에 드셨나요?",
+      ctaDesc: "더 궁금한 점이 있거나 맞춤 안내가 필요하시면 편하게 문의해 주세요.",
+      phone: "",
+      email: "",
+      url: ""
+    }
+  };
+  const DEFAULTS = PRESETS.jp;
+  /* 모드별 첫 화면 문구 — jp: 제안메일 수신자용(부드러운 쉼표 톤) / general: 중립 */
+  const HERO_COPY = {
+    jp: {
+      hook: "잠깐 쉬어 가는 10초 타로",
+      sub: "새해 우리 곳의 흐름을 가볍게 한 장으로 만나 보세요.",
+      line: "카드 한 장에 담긴 기운을 2027년 우리 곳의 홍보·매출 흐름에 가만히 견주어 봅니다."
+    },
+    general: {
+      hook: "오늘, 어떤 기운이 흐를까요?",
+      sub: "잠깐 쉬어 가는 10초 타로",
+      line: "벨벳 테이블 위 금박 카드 한 장에 담긴 오늘의 메시지를, 차분히 함께 읽어 드립니다."
+    }
+  };
+  const SETTINGS_FIELDS = [
+    ["brand", "setBrand"], ["footer", "setFooter"], ["ctaTitle", "setCtaTitle"], ["ctaDesc", "setCtaDesc"],
+    ["phone", "setPhone"], ["email", "setEmail"], ["url", "setUrl"]
+  ];
+  const settings = Object.assign({}, DEFAULTS);
+
+  function loadSettings() {
+    Object.keys(SET_KEYS).forEach((k) => {
+      const v = LS.get(SET_KEYS[k]);
+      if (typeof v === "string") settings[k] = v;
+    });
+  }
+  const persistSetting = (k) => LS.set(SET_KEYS[k], settings[k] == null ? "" : String(settings[k]));
+
+  function safeHttpUrl(raw) {
+    let t = String(raw || "").trim();
+    if (!t) return "";
+    if (/^[\w-]+(\.[\w-]+)+(\/.*)?$/i.test(t)) t = "https://" + t;
+    if (!/^https?:\/\//i.test(t)) return "";
+    try {
+      const u = new URL(t);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch (e) { return ""; }
+  }
+  function shortUrl(u) {
+    try { const x = new URL(u); return (x.host + (x.pathname === "/" ? "" : x.pathname)).slice(0, 34); } catch (e) { return u; }
+  }
+
+  /* ---------- DOM 참조 ---------- */
+  const el = {};
+  const IDS = [
+    "brandSmall", "brandHero", "heroHook", "heroSub", "heroLine", "openSettings", "questionInput", "topicChips", "spreadList", "revToggle",
+    "startShuffle", "startLabel", "startMeta", "startHint", "historyCount", "historyList", "backToSetup", "pickProgress", "pickCount", "pickSub",
+    "deck", "reshuffle", "confirmPick", "newReadingTop", "readingMeta", "readingQuestion", "readingQuestionText",
+    "readingTitle", "readingHint", "cardTable", "flipBar", "flipAll", "detailsWrap", "interpretSection",
+    "readBlocks", "bridgeBox", "bridgeLine", "offerCard", "briefSection", "briefPanel", "actionBar", "copyBtn", "saveImgBtn", "resetBtn",
+    "ctaCard", "ctaTitle", "ctaDesc", "ctaActions", "ctaEmpty", "footerNote", "settingsBackdrop",
+    "settingsSheet", "closeSettings", "presetGeneral", "presetJP", "setBrand", "setFooter", "setCtaTitle",
+    "setCtaDesc", "setPhone", "setEmail", "setUrl", "resetSettings", "doneSettings", "toast",
+    "copyBackdrop", "copySheet", "copyClose", "copyArea", "copySelectAll", "copyDone", "copySheetBtn",
+    "view-setup", "view-pick", "view-reading"
+  ];
+
+  /* ---------- 상태 ---------- */
+  /* 기본값: '일·사업' 주제 + '원카드' — 10초 컷 제안메일 진입 최적화 */
+  const setup = { topic: "work", spreadId: "one", allowRev: true };
+  let pending = null;      // 뽑기 화면에서 쓰는 설정
+  let pickOrder = [];      // 고른 카드 id 순서
+  let pickDeck = [];       // 섞인 카드 id 22장
+  let current = null;      // 현재 리딩
+  let renderedSet = new Set();
+  let toastTimer = null;
+
+  function toast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove("is-on"), 2600);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ---------- 카드 SVG ---------- */
+  function backSVG() {
+    return '<svg viewBox="0 0 240 360" aria-hidden="true" focusable="false"><use href="#sym-back"/></svg>';
+  }
+  let frontCache = {};
+  function frontSVG(card) {
+    if (frontCache[card.id]) return frontCache[card.id];
+    const koLen = [...card.ko].length;
+    const koSize = koLen <= 4 ? 30 : koLen <= 6 ? 25 : 21;
+    const enSize = card.en.length > 14 ? 10 : 11.5;
+    const enSpacing = card.en.length > 14 ? 1.8 : 2.4;
+    const svg = `<svg viewBox="0 0 240 360" aria-hidden="true" focusable="false">
+      <rect x="0" y="0" width="240" height="360" rx="14" fill="url(#gFrontGlow)"/>
+      <rect x="6" y="6" width="228" height="348" rx="12" fill="none" stroke="url(#gGold)" stroke-width="2.4"/>
+      <rect x="13" y="13" width="214" height="334" rx="8" fill="none" stroke="#d4af57" stroke-width="1" opacity=".7"/>
+      <text x="120" y="64" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="28" fill="#f3d991" letter-spacing="2">${esc(card.roman)}</text>
+      <path d="M84 60 l3 4 -3 4 -3 -4 z" fill="#d4af57"/><path d="M156 60 l3 4 -3 4 -3 -4 z" fill="#d4af57"/>
+      <path d="M40 270 V166 A80 80 0 0 1 200 166 V270 Z" fill="url(#gArch)" stroke="url(#gGold)" stroke-width="2"/>
+      <path d="M48 264 V168 A72 72 0 0 1 192 168 V264 Z" fill="none" stroke="#9a762b" stroke-width="1" opacity=".8"/>
+      <use href="#emb-${card.id}" x="60" y="116" width="120" height="120"/>
+      <path d="M86 282 H112 M128 282 H154" stroke="#d4af57" stroke-width="1" opacity=".85"/>
+      <path d="M120 278 l4 4 -4 4 -4 -4 z" fill="#f3d991"/>
+      <text x="120" y="315" text-anchor="middle" font-family="Hahmlet, Georgia, serif" font-weight="700" font-size="${koSize}" fill="#f6efd9">${esc(card.ko)}</text>
+      <text x="120" y="335" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="${enSize}" letter-spacing="${enSpacing}" fill="#d4af57">${esc(card.en.toUpperCase())}</text>
+    </svg>`;
+    frontCache[card.id] = svg;
+    return svg;
+  }
+
+  /* ---------- 뷰 전환 ---------- */
+  function showView(name) {
+    el["view-setup"].hidden = name !== "setup";
+    el["view-pick"].hidden = name !== "pick";
+    el["view-reading"].hidden = name !== "reading";
+    document.body.dataset.view = name;
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- 첫 화면 ---------- */
+  function renderTopicChips() {
+    el.topicChips.innerHTML = TOPICS.map((t) =>
+      `<button type="button" class="chip" role="radio" aria-checked="${t.id === setup.topic}" data-topic="${t.id}">${esc(t.label)}</button>`
+    ).join("");
+  }
+  function renderSpreadCards() {
+    el.spreadList.innerHTML = SPREADS.map((sp) =>
+      `<button type="button" class="spread" role="radio" aria-checked="${sp.id === setup.spreadId}" data-spread="${sp.id}">
+        <span class="spread-mini" aria-hidden="true">${"<i></i>".repeat(sp.count)}</span>
+        <span class="spread-text"><span class="spread-name">${esc(sp.name)}</span><span class="spread-pos">${esc(sp.sub)}</span></span>
+        <span class="spread-count">${sp.count}장</span>
+      </button>`
+    ).join("");
+  }
+
+  /* 핵심 CTA 라벨 · 선택 요약을 현재 선택(주제·배열법·질문)에 맞춰 갱신 */
+  function updateStartUI() {
+    const sp = getSpread(setup.spreadId);
+    const tp = getTopic(setup.topic);
+    const hasQ = !!(el.questionInput && el.questionInput.value.trim());
+    let label;
+    if (sp.id === "one") label = hasQ ? "질문 담아 · 카드 1장 뽑기" : "10초 타로 · 카드 1장 뽑기";
+    else label = hasQ ? `질문 담아 · 카드 ${sp.count}장 뽑기` : `카드 ${sp.count}장 뽑기`;
+    if (el.startLabel) el.startLabel.textContent = label;
+    if (el.startMeta) el.startMeta.textContent = `${tp.label} · ${sp.name} ${sp.count}장${hasQ ? " · 질문 포함" : ""}`;
+    if (el.startHint) el.startHint.textContent = sp.id === "one"
+      ? "카드를 섞은 뒤, 마음이 가는 카드 한 장을 탭하면 바로 결과가 열립니다."
+      : `카드를 섞은 뒤, 마음이 가는 카드 ${sp.count}장을 골라 주세요.`;
+  }
+
+  function startShuffle() {
+    pending = {
+      question: (el.questionInput.value || "").trim().slice(0, 120),
+      topic: setup.topic,
+      spreadId: setup.spreadId,
+      allowRev: setup.allowRev
+    };
+    const sp = getSpread(pending.spreadId);
+    el.pickCount.textContent = String(sp.count);
+    el.deck.classList.remove("is-reshuffling");
+    el.deck.classList.add("is-dealing");
+    buildDeck();
+    setTimeout(() => el.deck.classList.remove("is-dealing"), 1300);
+    showView("pick");
+  }
+
+  /* ---------- 카드 뽑기 ---------- */
+  function buildDeck() {
+    pickOrder = [];
+    pickDeck = shuffle(Array.from({ length: CARDS.length }, (_, i) => i));
+    el.deck.innerHTML = pickDeck.map((id, idx) => {
+      const tilt = (idx % 2 ? 1 : -1) * (1 + (idx % 5));
+      return `<button type="button" class="pick-card" data-id="${id}" style="--i:${idx};--tilt:${tilt}deg" aria-label="카드 ${idx + 1} — 탭하여 선택" aria-pressed="false">${backSVG()}<span class="pick-no" aria-hidden="true"></span></button>`;
+    }).join("");
+    updatePickUI();
+  }
+  function reshuffleDeck() {
+    pickOrder = [];
+    pickDeck = shuffle(Array.from({ length: CARDS.length }, (_, i) => i));
+    el.deck.classList.remove("is-dealing", "is-reshuffling");
+    void el.deck.offsetWidth;
+    el.deck.classList.add("is-reshuffling");
+    buildDeck();
+    setTimeout(() => el.deck.classList.remove("is-reshuffling"), 900);
+    toast("카드를 다시 섞었습니다.");
+  }
+  function updatePickUI() {
+    const count = getSpread(pending.spreadId).count;
+    el.deck.querySelectorAll(".pick-card").forEach((btn) => {
+      const id = Number(btn.dataset.id);
+      const order = pickOrder.indexOf(id);
+      const locked = order < 0 && pickOrder.length >= count;
+      btn.classList.toggle("is-picked", order >= 0);
+      btn.classList.toggle("is-locked", locked);
+      btn.setAttribute("aria-pressed", order >= 0 ? "true" : "false");
+      btn.setAttribute("aria-disabled", locked ? "true" : "false");
+      const no = btn.querySelector(".pick-no");
+      if (no) no.textContent = order >= 0 ? String(order + 1) : "";
+    });
+    el.pickProgress.innerHTML = `<strong>${pickOrder.length}</strong> / ${count} 선택`;
+    el.confirmPick.disabled = pickOrder.length !== count;
+    el.confirmPick.hidden = count === 1;
+    if (count === 1) {
+      el.pickSub.textContent = "카드를 탭하는 순간, 결과가 바로 열립니다.";
+    } else {
+      el.pickSub.textContent = pickOrder.length >= count
+        ? "모두 골랐습니다. 아래 버튼을 눌러 카드를 펼쳐 보세요."
+        : "카드를 탭하면 선택됩니다. 같은 카드를 다시 탭하면 취소됩니다.";
+    }
+  }
+  function onDeckClick(e) {
+    const btn = e.target.closest(".pick-card");
+    if (!btn) return;
+    const count = getSpread(pending.spreadId).count;
+    const id = Number(btn.dataset.id);
+    /* 원카드: 카드 한 장을 탭하는 순간 바로 결과 화면으로 (자동 3D 플립) */
+    if (count === 1) {
+      if (btn.classList.contains("is-locked")) return;
+      pickOrder = [id];
+      updatePickUI();
+      confirmPick();
+      return;
+    }
+    const idx = pickOrder.indexOf(id);
+    if (idx >= 0) pickOrder.splice(idx, 1);
+    else if (pickOrder.length >= count) { toast(`카드는 ${count}장까지 선택할 수 있습니다.`); return; }
+    else pickOrder.push(id);
+    updatePickUI();
+  }
+  function confirmPick() {
+    const sp = getSpread(pending.spreadId);
+    if (pickOrder.length !== sp.count) return;
+    current = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      savedAt: new Date().toISOString(),
+      question: pending.question,
+      topic: pending.topic,
+      spreadId: sp.id,
+      cards: pickOrder.map((cardId) => ({ cardId, rev: pending.allowRev ? Math.random() < 0.5 : false, flipped: false })),
+      fromHistory: false,
+      savedId: null
+    };
+    renderedSet = new Set();
+    renderReading();
+    showView("reading");
+    /* 원카드는 결과 화면에 들어오자마자 카드가 스스로 뒤집힌다 */
+    if (sp.count === 1) {
+      setTimeout(() => {
+        if (current && current.cards && current.cards[0] && !current.cards[0].flipped) flipCard(0);
+      }, 140);
+    }
+  }
+
+  /* ---------- 리딩 화면 ---------- */
+  function slotHTML(c, i, sp) {
+    const card = CARDS[c.cardId];
+    const pos = sp.positions[i];
+    const label = sp.count === 1 ? "오늘의 메시지" : `${pos} 자리`;
+    return `<div class="slot">
+      <div class="slot-label">${esc(pos)}</div>
+      <button type="button" class="tcard ${c.flipped ? "flipped " : ""}${c.rev ? "rev" : ""}" data-i="${i}" aria-pressed="${c.flipped ? "true" : "false"}" aria-label="${esc(label)} 카드 — ${c.flipped ? `${esc(card.roman)} ${esc(card.ko)} ${c.rev ? "역방향" : "정방향"}` : "탭하여 뒤집기"}">
+        <span class="tcard-inner">
+          <span class="tcard-face tcard-face--back">${backSVG()}</span>
+          <span class="tcard-face tcard-face--front"><span class="tcard-art">${frontSVG(card)}</span></span>
+        </span>
+      </button>
+      <div class="slot-meta">${c.flipped
+        ? `<span class="slot-name">${esc(card.roman)} ${esc(card.ko)}</span><span class="badge ${c.rev ? "badge--rev" : ""}">${c.rev ? "역방향" : "정방향"}</span>`
+        : `<span class="slot-name is-tap">탭하여 열기</span>`}</div>
+    </div>`;
+  }
+
+  function renderReading() {
+    const sp = getSpread(current.spreadId);
+    const tp = getTopic(current.topic);
+    el.readingTitle.textContent = `${sp.name} 리딩`;
+    el.readingMeta.innerHTML = `<span class="meta-pill">${esc(fmtDate(current.savedAt))}</span>`
+      + `<span class="meta-pill">주제<strong>${esc(tp.label)}</strong></span>`
+      + `<span class="meta-pill">${sp.count}장</span>`;
+    if (current.question && current.question.trim()) {
+      el.readingQuestion.hidden = false;
+      el.readingQuestionText.textContent = `“${current.question.trim()}”`;
+    } else {
+      el.readingQuestion.hidden = true;
+      el.readingQuestionText.textContent = "";
+    }
+    el.cardTable.style.setProperty("--n", String(sp.count));
+    el.cardTable.dataset.n = String(sp.count);
+    el.cardTable.innerHTML = current.cards.map((c, i) => slotHTML(c, i, sp)).join("");
+    el.flipAll.disabled = false;
+    renderedSet = new Set();
+    el.readBlocks.innerHTML = "";
+    renderDetails();
+    const complete = current.cards.every((c) => c.flipped);
+    applyCompleteState(complete, { save: false });
+  }
+
+  function flipCard(i) {
+    if (!current) return;
+    const c = current.cards[i];
+    if (!c || c.flipped) return;
+    c.flipped = true;
+    const btn = el.cardTable.querySelector(`.tcard[data-i="${i}"]`);
+    if (btn) {
+      btn.classList.add("flipped");
+      btn.setAttribute("aria-pressed", "true");
+      const card = CARDS[c.cardId];
+      const sp = getSpread(current.spreadId);
+      const label = sp.count === 1 ? "오늘의 메시지" : `${sp.positions[i]} 자리`;
+      btn.setAttribute("aria-label", `${label} 카드 — ${card.roman} ${card.ko} ${c.rev ? "역방향" : "정방향"}`);
+      const meta = btn.parentElement.querySelector(".slot-meta");
+      if (meta) meta.innerHTML = `<span class="slot-name">${esc(card.roman)} ${esc(card.ko)}</span><span class="badge ${c.rev ? "badge--rev" : ""}">${c.rev ? "역방향" : "정방향"}</span>`;
+    }
+    renderDetails();
+    const complete = current.cards.every((x) => x.flipped);
+    applyCompleteState(complete, { save: true });
+  }
+
+  function flipAll() {
+    if (!current) return;
+    el.flipAll.disabled = true;
+    const todo = current.cards.map((c, i) => i).filter((i) => !current.cards[i].flipped);
+    todo.forEach((i, k) => setTimeout(() => flipCard(i), k * 260));
+  }
+
+  function readBlockHTML(c, posLabel) {
+    const card = CARDS[c.cardId];
+    const kws = c.rev ? card.kwRev : card.kwUp;
+    const core = c.rev ? card.coreRev : card.coreUp;
+    const topicText = (c.rev ? card.topics.rev : card.topics.up)[current.topic];
+    const tip = c.rev ? card.tipRev : card.tipUp;
+    const elem = ELEMENTS[card.element];
+    const tp = getTopic(current.topic);
+    return `<article class="read-block ${c.rev ? "is-rev" : ""}" aria-label="${esc(card.ko)} ${c.rev ? "역방향" : "정방향"} 해석">
+      <header class="rb-head">
+        <span class="rb-medal" aria-hidden="true">${esc(card.roman)}</span>
+        <div class="rb-title">
+          <h4>${esc(card.ko)}</h4>
+          <span class="rb-en">${esc(card.en)}</span>
+        </div>
+        <span class="rb-pos">${esc(posLabel)}</span>
+        <span class="badge badge--lg ${c.rev ? "badge--rev" : ""}">${c.rev ? "역방향" : "정방향"}</span>
+      </header>
+      <ul class="rb-facts">
+        <li class="fact fact--elem"><i class="dot" style="background:${elem.color}"></i>원소 <b>${esc(card.element)}</b></li>
+        <li class="fact">점성 <b>${esc(card.astro)}</b></li>
+        <li class="fact">수비학 <b>${esc(card.numMeaning)}</b></li>
+      </ul>
+      <ul class="kw-row">${kws.map((k) => `<li class="kw">${esc(k)}</li>`).join("")}</ul>
+      <p class="rb-core">${esc(core)}</p>
+      <div class="rb-topic">
+        <div class="rb-topic-label">${ORN_SMALL}<span>${esc(tp.label)} 맞춤 리딩</span></div>
+        <p>${esc(topicText)}</p>
+      </div>
+      <p class="rb-tip">${TIP_ICON}<span><b>오늘의 실천 팁</b> — ${esc(tip)}</span></p>
+    </article>`;
+  }
+
+  /* ---------- 카드 → 홍보 한 줄 브리지 (jp 모드) ---------- */
+  const BRIDGES = {
+    "불": "눈에 확 띄는 짧은 영상 한 편(30초 쇼츠)으로 첫인상을 바꿔 보기 좋은 시기입니다.",
+    "물": "차분하게 진심을 전하는 짧은 안내 한 장(1쪽 PDF)이 잘 어울리는 시기입니다.",
+    "공기": "처음 만나는 손님도 한눈에 이해하는 담백한 안내 한 장(1쪽 PDF)이 빛을 봅니다.",
+    "흙": "찾아오는 길과 예약을 담은 QR 전단 한 장을 꾸준히 곁에 두기 좋은 때입니다."
+  };
+  function renderBridge(flipped) {
+    if (!el.bridgeLine) return;
+    if (!current || !flipped.length) { el.bridgeLine.textContent = ""; return; }
+    const cards = flipped.map((i) => current.cards[i]);
+    const counts = {};
+    cards.forEach((c) => { const e = CARDS[c.cardId].element; counts[e] = (counts[e] || 0) + 1; });
+    let elem = CARDS[cards[0].cardId].element, best = 0;
+    Object.keys(counts).forEach((k) => { if (counts[k] > best) { best = counts[k]; elem = k; } });
+    const first = cards[0], card = CARDS[first.cardId];
+    const kw = (first.rev ? card.kwRev : card.kwUp)[0];
+    const tail = cards.length === 1 ? "의 기운이 머문 카드입니다." : "의 기운이 먼저 문을 열었습니다.";
+    el.bridgeLine.innerHTML = `<b>‘${esc(kw)}’</b>${esc(tail)} ${esc(BRIDGES[elem] || "")}`;
+  }
+
+  function renderDetails() {
+    if (!current) return;
+    const sp = getSpread(current.spreadId);
+    const flipped = current.cards.map((c, i) => i).filter((i) => current.cards[i].flipped);
+    if (!flipped.length) {
+      el.detailsWrap.hidden = true;
+      el.readBlocks.innerHTML = "";
+      renderedSet = new Set();
+      return;
+    }
+    el.detailsWrap.hidden = false;
+    renderBridge(flipped);
+    const same = flipped.length === renderedSet.size && flipped.every((i) => renderedSet.has(i));
+    if (same) return;
+    el.readBlocks.innerHTML = flipped.map((i) => {
+      const label = sp.count === 1 ? "오늘의 메시지" : `${sp.positions[i]} 자리`;
+      const html = readBlockHTML(current.cards[i], label);
+      return renderedSet.has(i)
+        ? html.replace('<article class="read-block ', '<article class="read-block no-anim ')
+        : html.replace('<article class="read-block ', '<article class="read-block is-new ');
+    }).join("");
+    renderedSet = new Set(flipped);
+  }
+
+  function applyCompleteState(complete, opts) {
+    opts = opts || {};
+    el.detailsWrap.classList.toggle("is-complete", !!complete);
+    el.flipBar.hidden = !!complete;
+    if (complete) {
+      el.readingHint.textContent = current.fromHistory
+        ? "저장된 리딩을 다시 보고 있습니다."
+        : (current.cards.length === 1
+          ? "카드 한 장이 열렸습니다. 아래 해석을 천천히 읽어 보세요."
+          : "모든 카드가 열렸습니다. 아래 심층 해석과 종합 브리프를 천천히 읽어 보세요.");
+      renderBrief();
+      updateSaveImage();
+      if (opts.save !== false && !current.savedId) {
+        current.savedId = current.id;
+        saveHistory(snapshotOf(current));
+        renderHistory();
+      }
+    } else {
+      el.readingHint.textContent = "카드를 한 장씩 탭해서 뒤집어 보세요. 전체를 한 번에 열 수도 있습니다.";
+      el.flipAll.disabled = false;
+    }
+  }
+
+  /* ---------- 종합 브리프 ---------- */
+  const CLOSING = {
+    general: "작은 것부터 하나씩 실천해 보시면 이 흐름이 일상 속에서 부드럽게 살아날 것입니다.",
+    work: "오늘의 흐름을 업무 계획에 가볍게 얹어 보시면 중요한 선택의 감각이 한결 또렷해질 것입니다.",
+    money: "현실적인 숫자를 한 번 적어 보는 것만으로도 재물의 흐름이 더 분명해집니다.",
+    love: "솔직하고 다정한 한마디가 관계의 온도를 한층 올려 줄 것입니다.",
+    heart: "스스로의 마음을 다정하게 들여다보는 것만으로도 충분히 좋은 시작입니다."
+  };
+
+  function computeBrief() {
+    const sp = getSpread(current.spreadId);
+    const tp = getTopic(current.topic);
+    const cards = current.cards.map((c) => {
+      const card = CARDS[c.cardId];
+      return { cardId: c.cardId, rev: !!c.rev, card, orient: c.rev ? "역방향" : "정방향" };
+    });
+    const n = cards.length;
+    const elemCounts = { "불": 0, "물": 0, "공기": 0, "흙": 0 };
+    cards.forEach((c) => { elemCounts[c.card.element]++; });
+    const revCount = cards.filter((c) => c.rev).length;
+    const bandCounts = {};
+    BANDS.forEach((b) => { bandCounts[b.id] = 0; });
+    cards.forEach((c) => { bandCounts[bandOf(c.card.num)]++; });
+
+    /* 원소 문장 */
+    const entries = Object.entries(elemCounts).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    const maxCnt = entries[0][1];
+    const top = entries.filter((e) => e[1] === maxCnt).map((e) => e[0]);
+    let elemSent;
+    if (n === 1) {
+      elemSent = `${top[0]} 원소 한 장이 놓여 ${ELEMENTS[top[0]].phrase}.`;
+    } else if (top.length === 1) {
+      elemSent = `${top[0]} 원소가 ${maxCnt}장으로 가장 많아 ${ELEMENTS[top[0]].phrase}.`;
+    } else {
+      elemSent = `${top.join("·")} 원소가 각각 ${maxCnt}장으로 고르게 어우러져, ${top.map((t) => ELEMENTS[t].trait).join(", ")}이 함께 작동하는 시기입니다.`;
+    }
+
+    /* 정·역방향 문장 */
+    let orientSent;
+    if (n === 1) {
+      orientSent = cards[0].rev
+        ? "역방향으로 놓여 바깥으로 밀어붙이기보다 안을 살피고 방향을 다듬기에 좋은 때입니다."
+        : "정방향으로 놓여 흐름이 순조롭고, 의도한 방향으로 힘 있게 나아가기 좋습니다.";
+    } else if (revCount === 0) {
+      orientSent = "모든 카드가 정방향으로 놓여 흐름이 순조롭고, 계획한 방향으로 힘 있게 나아가기 좋은 구성입니다.";
+    } else if (revCount === n) {
+      orientSent = "모든 카드가 역방향으로 놓여 바깥으로 밀어붙이기보다 안을 살피고 정비하는 데 에너지가 모이는 시기입니다. 속도보다 방향 점검이 큰 성과를 만듭니다.";
+    } else {
+      orientSent = `카드 ${n}장 중 정방향 ${n - revCount}장, 역방향 ${revCount}장이 함께 놓여, 순조롭게 열리는 흐름과 잠시 멈춰 다듬을 지점이 조화를 이루고 있습니다.`;
+    }
+
+    /* 수비학 흐름 문장 */
+    const bandMax = Math.max.apply(null, BANDS.map((b) => bandCounts[b.id]));
+    const doms = BANDS.filter((b) => bandCounts[b.id] === bandMax).map((b) => b.id);
+    const bandStr = BANDS.map((b) => `${b.id} ${bandCounts[b.id]}`).join(" · ");
+    let bandSent;
+    if (doms.length === 1) {
+      const bd = BANDS.find((b) => b.id === doms[0]);
+      bandSent = `수비학의 흐름은 ${bandStr}의 분포로, ${doms[0]} 단계에 가장 힘이 실려 ${bd.desc}.`;
+    } else {
+      bandSent = `수비학의 흐름은 ${bandStr}의 분포로, ${doms.join("·")} 단계가 고르게 어우러져 서로 다른 국면이 함께 열리는 흐름입니다.`;
+    }
+
+    /* 자리와 카드 문장 */
+    const first = cards[0];
+    const last = cards[n - 1];
+    const kwOf = (c) => (c.rev ? c.card.kwRev[0] : c.card.kwUp[0]);
+    let posSent;
+    if (n === 1) {
+      posSent = `오늘의 메시지인 ${first.card.ko}(${first.orient})이 ‘${kwOf(first)}’의 에너지를 중심에 두고 있습니다.`;
+    } else {
+      posSent = `${sp.positions[0]} 자리의 ${first.card.ko}(${first.orient})이 ‘${kwOf(first)}’의 문을 열고, ${sp.positions[n - 1]} 자리의 ${last.card.ko}(${last.orient})이 ‘${kwOf(last)}’의 결실로 리딩을 마무리합니다.`;
+    }
+
+    const qPrefix = current.question && current.question.trim() ? `‘${current.question.trim()}’이라는 질문에 대해, ` : "";
+    const summary = `${qPrefix}이번 ${sp.name} 리딩은 ‘${tp.label}’ 주제로, ${elemSent} ${orientSent} ${bandSent} ${posSent} ${CLOSING[tp.id]}`;
+
+    return { sp, tp, cards, n, elemCounts, revCount, bandCounts, summary, elemSent, bandMax, doms };
+  }
+
+  function renderBrief() {
+    const b = computeBrief();
+    const bars = Object.keys(ELEMENTS).map((k) => {
+      const cnt = b.elemCounts[k];
+      const pct = Math.round((cnt / b.n) * 100);
+      return `<div class="bar-row ${cnt === 0 ? "is-zero" : ""}">
+        <span class="bar-name"><i style="background:${ELEMENTS[k].color}"></i>${k}</span>
+        <span class="bar-track"><span class="bar-fill" style="--w:${pct}%;background:${ELEMENTS[k].color}"></span></span>
+        <span class="bar-val">${cnt}장 · ${pct}%</span>
+      </div>`;
+    }).join("");
+    const upCnt = b.n - b.revCount;
+    const upPct = Math.round((upCnt / b.n) * 100);
+    const flow = BANDS.map((bd) =>
+      `<li class="${b.bandCounts[bd.id] === b.bandMax ? "is-on" : ""}"><span class="flow-step">${bd.id}</span><span class="flow-count">${b.bandCounts[bd.id]}</span></li>`
+    ).join("");
+    el.briefPanel.innerHTML = `
+      <p class="brief-lead">${esc(b.summary)}</p>
+      <div class="brief-grid">
+        <div class="brief-card">
+          <h4>원소 분포</h4>
+          <div class="bars" role="img" aria-label="원소 분포: ${Object.entries(b.elemCounts).map(([k, v]) => `${k} ${v}장`).join(", ")}">${bars}</div>
+        </div>
+        <div class="brief-card">
+          <h4>정·역방향 비율</h4>
+          <div class="ratio-bar" role="img" aria-label="정방향 ${upCnt}장, 역방향 ${b.revCount}장">
+            <span class="r-up" style="width:${upPct}%"></span><span class="r-rev" style="width:${100 - upPct}%"></span>
+          </div>
+          <p class="ratio-legend"><span>정방향 <b>${upCnt}장</b></span><span class="leg-rev">역방향 <b>${b.revCount}장</b></span></p>
+          <h4>수비학 흐름 <span style="font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--quiet)">시작 · 전환 · 성숙 · 완성</span></h4>
+          <ol class="flow">${flow}</ol>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 복사 ---------- */
+  function buildCopyText() {
+    const sp = getSpread(current.spreadId);
+    const tp = getTopic(current.topic);
+    const lines = [];
+    lines.push(`✦ ${(settings.brand || "").trim() || DEFAULTS.brand} — ${sp.name} 리딩`);
+    lines.push(`${fmtDate(current.savedAt)} · 주제: ${tp.label}`);
+    if (current.question && current.question.trim()) lines.push(`질문: ${current.question.trim()}`);
+    lines.push("");
+    current.cards.forEach((c, i) => {
+      const card = CARDS[c.cardId];
+      const kws = c.rev ? card.kwRev : card.kwUp;
+      const core = c.rev ? card.coreRev : card.coreUp;
+      const topicText = (c.rev ? card.topics.rev : card.topics.up)[current.topic];
+      const tip = c.rev ? card.tipRev : card.tipUp;
+      const posLabel = sp.count === 1 ? "오늘의 메시지" : `${sp.positions[i]} 자리`;
+      lines.push(`[${posLabel}] ${card.roman} ${card.ko} — ${c.rev ? "역방향" : "정방향"}`);
+      lines.push(`키워드: ${kws.join(" · ")}`);
+      lines.push(core);
+      lines.push(`${tp.label} 리딩: ${topicText}`);
+      lines.push(`오늘의 팁: ${tip}`);
+      lines.push("");
+    });
+    const b = computeBrief();
+    lines.push("✦ 종합 리딩 브리프 ✦");
+    lines.push(`원소: ${Object.entries(b.elemCounts).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+    lines.push(`방향: 정방향 ${b.n - b.revCount} · 역방향 ${b.revCount}`);
+    lines.push(`수비학 흐름: ${BANDS.map((bd) => `${bd.id} ${b.bandCounts[bd.id]}`).join(" · ")}`);
+    lines.push(b.summary);
+    lines.push("");
+    lines.push((settings.footer || "").trim() || DEFAULT_FOOTER);
+    return lines.join("\n");
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fallback */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 결과 이미지 (1080 × 1350 PNG) ---------- */
+  function wrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    let line = "";
+    for (const ch of String(text)) {
+      if (ch === "\n") { lines.push(line); line = ""; continue; }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = ch; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function fitLines(ctx, text, maxWidth, maxLines) {
+    const lines = wrapLines(ctx, text, maxWidth);
+    if (lines.length <= maxLines) return lines;
+    const kept = lines.slice(0, maxLines);
+    let last = kept[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+    kept[maxLines - 1] = last + "…";
+    return kept;
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function buildSummaryCanvas() {
+    if (!current) return null;
+    const W = 1080, H = 1350;
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const sp = getSpread(current.spreadId);
+    const tp = getTopic(current.topic);
+    const b = computeBrief();
+    const n = b.n;
+    const F_SERIF = 'Hahmlet, Georgia, "Times New Roman", serif';
+    const F_SANS = 'Pretendard, system-ui, sans-serif';
+    const F_LATIN = '"Bodoni Moda", Didot, Georgia, serif';
+
+    /* 배경: 딥 네이비 벨벳 */
+    let g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#0c1226"); g.addColorStop(0.5, "#111b3a"); g.addColorStop(1, "#090e1e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    let rg = ctx.createRadialGradient(W / 2, 170, 30, W / 2, 170, 800);
+    rg.addColorStop(0, "rgba(212,175,87,0.20)"); rg.addColorStop(1, "rgba(212,175,87,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    let rg2 = ctx.createRadialGradient(W / 2, H, 60, W / 2, H, 720);
+    rg2.addColorStop(0, "rgba(52,78,140,0.38)"); rg2.addColorStop(1, "rgba(52,78,140,0)");
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+
+    /* 금가루 별 (고정 시드) */
+    let seed = 20261223;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let i = 0; i < 110; i++) {
+      const x = rnd() * W, y = rnd() * H, r = rnd() * 1.9 + 0.4;
+      ctx.globalAlpha = 0.22 + rnd() * 0.5;
+      ctx.fillStyle = "#f3d991";
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* 금박 이중 프레임 */
+    const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+    goldGrad.addColorStop(0, "#f7e3a6"); goldGrad.addColorStop(0.5, "#d4af57"); goldGrad.addColorStop(1, "#9a762b");
+    roundRectPath(ctx, 30, 30, W - 60, H - 60, 30); ctx.strokeStyle = goldGrad; ctx.lineWidth = 3.5; ctx.stroke();
+    roundRectPath(ctx, 44, 44, W - 88, H - 88, 21); ctx.strokeStyle = "rgba(212,175,87,.6)"; ctx.lineWidth = 1.3; ctx.stroke();
+    roundRectPath(ctx, 54, 54, W - 108, H - 108, 16); ctx.strokeStyle = "rgba(154,118,43,.55)"; ctx.lineWidth = 1; ctx.stroke();
+
+    /* 모서리 별 */
+    const drawStar4 = (x, y, s, color) => {
+      ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+      ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.32, y - s * 0.32); ctx.lineTo(x + s, y); ctx.lineTo(x + s * 0.32, y + s * 0.32);
+      ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.32, y + s * 0.32); ctx.lineTo(x - s, y); ctx.lineTo(x - s * 0.32, y - s * 0.32);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    };
+    drawStar4(78, 78, 10, "#f3d991"); drawStar4(W - 78, 78, 10, "#f3d991");
+    drawStar4(78, H - 78, 10, "#f3d991"); drawStar4(W - 78, H - 78, 10, "#f3d991");
+
+    const centerText = (text, y, font, fill) => {
+      ctx.font = font; ctx.fillStyle = fill; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(text, W / 2, y);
+    };
+    const drawDivider = (y, half) => {
+      ctx.strokeStyle = "rgba(212,175,87,.6)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - half, y); ctx.lineTo(W / 2 - 24, y); ctx.moveTo(W / 2 + 24, y); ctx.lineTo(W / 2 + half, y); ctx.stroke();
+      ctx.save(); ctx.translate(W / 2, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = "#f3d991"; ctx.fillRect(-5, -5, 10, 10); ctx.restore();
+      drawStar4(W / 2 - half - 16, y, 5, "#d4af57"); drawStar4(W / 2 + half + 16, y, 5, "#d4af57");
+    };
+
+    /* 헤더: 상호명 · 부제 · 날짜/주제 */
+    const brand = ((settings.brand || "").trim() || DEFAULTS.brand);
+    let tf = 62;
+    ctx.font = `800 ${tf}px ${F_SERIF}`;
+    while (ctx.measureText(brand).width > 860 && tf > 34) { tf -= 4; ctx.font = `800 ${tf}px ${F_SERIF}`; }
+    ctx.fillStyle = goldGrad; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(brand, W / 2, 138);
+    centerText("CLASSIC GOLD TAROT READING", 184, `600 23px ${F_LATIN}`, "#d4af57");
+    centerText(`${fmtDate(current.savedAt)}  ·  ${sp.name}  ·  ${tp.label}`, 230, `500 26px ${F_SANS}`, "#c9bfa3");
+
+    let headerBottom = 230;
+    if (current.question && current.question.trim()) {
+      ctx.font = `500 29px ${F_SANS}`; ctx.fillStyle = "#f6efd9"; ctx.textAlign = "center";
+      const ql = fitLines(ctx, `“${current.question.trim()}”`, 860, 2);
+      ql.forEach((ln, i) => ctx.fillText(ln, W / 2, 274 + i * 40));
+      headerBottom = 274 + (ql.length - 1) * 40;
+    }
+    const dividerY = headerBottom + 34;
+    drawDivider(dividerY, 190);
+
+    const cardTop = dividerY + 22;
+    const briefTop = 1000;
+    const rowH = (briefTop - cardTop) / n;
+
+    /* 카드별 요약 */
+    b.cards.forEach((c, i) => {
+      const card = c.card;
+      const posLabel = n === 1 ? "오늘의 메시지" : `${sp.positions[i]} 자리`;
+      const ry = cardTop + i * rowH;
+      if (i > 0) {
+        ctx.strokeStyle = "rgba(212,175,87,.22)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(150, ry); ctx.lineTo(W - 150, ry); ctx.stroke();
+      }
+      const compact = n >= 5;
+      const medR = compact ? 25 : (n === 1 ? 50 : 33);
+      const medX = 150;
+      const medY = ry + rowH / 2;
+      const tx = medX + medR + 28;
+      const maxW = W - 104 - tx;
+
+      const nameSize = compact ? 28 : (n === 1 ? 52 : 32);
+      const kwSize = compact ? 20 : (n === 1 ? 26 : 22);
+      const coreSize = compact ? 20 : (n === 1 ? 26 : 23);
+      const coreLH = Math.round(coreSize * 1.55);
+      const gap1 = compact ? 18 : (n === 1 ? 30 : 20);   // 카드명 줄 → 키워드 줄
+      const gap2 = compact ? 18 : (n === 1 ? 26 : 20);   // 키워드 줄 → 핵심 해석
+      const topicSize = 23, topicLH = 36, topicHead = 30;
+
+      ctx.font = `400 ${coreSize}px ${F_SANS}`;
+      const coreLines = fitLines(ctx, c.rev ? card.coreRev : card.coreUp, maxW, compact ? 1 : (n === 1 ? 3 : 2));
+      ctx.font = `600 ${kwSize}px ${F_SANS}`;
+      const kwLine = fitLines(ctx, (c.rev ? card.kwRev : card.kwUp).join(" · "), maxW, 1)[0] || "";
+
+      let topicLines = [];
+      if (n === 1) {
+        ctx.font = `400 ${topicSize}px ${F_SANS}`;
+        topicLines = fitLines(ctx, (c.rev ? card.topics.rev : card.topics.up)[current.topic], maxW, 2);
+      }
+
+      /* 실제로 그려질 세로 길이를 먼저 계산해 행 안에 정확히 가운데 정렬 */
+      let advance;
+      if (compact) {
+        advance = nameSize + gap1 + kwSize + gap2 + coreLines.length * coreLH;
+      } else {
+        advance = 20 + (nameSize - 22) + nameSize + gap1 + kwSize + gap2 + coreLines.length * coreLH;
+        if (n === 1 && topicLines.length) advance += 6 + topicHead + topicLines.length * topicLH;
+      }
+      let y = ry + Math.max(6, (rowH - advance) / 2);
+
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+      /* 1행: 자리 라벨 + 카드명 + 방향 */
+      if (compact) {
+        const b1 = y + nameSize * 0.92;
+        ctx.font = `600 19px ${F_SANS}`; ctx.fillStyle = "#d4af57";
+        ctx.fillText(posLabel, tx, b1 - 2);
+        const pw = ctx.measureText(posLabel).width;
+        ctx.font = `800 ${nameSize}px ${F_SERIF}`; ctx.fillStyle = "#f6efd9";
+        ctx.fillText(card.ko, tx + pw + 12, b1);
+        const nw = ctx.measureText(card.ko).width;
+        ctx.font = `600 19px ${F_SANS}`; ctx.fillStyle = c.rev ? "#a9c0df" : "#f3d991";
+        ctx.fillText(c.rev ? "역방향" : "정방향", tx + pw + 12 + nw + 12, b1 - 1);
+        y += nameSize + gap1;
+      } else {
+        ctx.font = `600 21px ${F_SANS}`; ctx.fillStyle = "#d4af57";
+        ctx.fillText(posLabel, tx, y + 18);
+        y += 20 + (nameSize - 22);
+        const b1 = y + nameSize * 0.92;
+        ctx.font = `800 ${nameSize}px ${F_SERIF}`; ctx.fillStyle = "#f6efd9";
+        ctx.fillText(card.ko, tx, b1);
+        const nw = ctx.measureText(card.ko).width;
+        ctx.font = `600 21px ${F_SANS}`; ctx.fillStyle = c.rev ? "#a9c0df" : "#f3d991";
+        ctx.fillText(c.rev ? "역방향" : "정방향", tx + nw + 16, b1 - 2);
+        y += nameSize + gap1;
+      }
+
+      /* 키워드 */
+      ctx.textAlign = "left"; ctx.font = `600 ${kwSize}px ${F_SANS}`; ctx.fillStyle = "#f3d991";
+      ctx.fillText(kwLine, tx, y + kwSize * 0.88);
+      y += kwSize + gap2;
+
+      /* 핵심 해석 */
+      ctx.font = `400 ${coreSize}px ${F_SANS}`; ctx.fillStyle = "#d7cdb2";
+      coreLines.forEach((ln) => { ctx.fillText(ln, tx, y + coreSize * 0.88); y += coreLH; });
+
+      /* 1장 리딩일 때 주제 문장 추가 */
+      if (n === 1 && topicLines.length) {
+        y += 6;
+        ctx.font = `600 19px ${F_SANS}`; ctx.fillStyle = "#d4af57";
+        ctx.fillText(`${tp.label} 맞춤 리딩`, tx, y + 22);
+        y += topicHead;
+        ctx.font = `400 ${topicSize}px ${F_SANS}`; ctx.fillStyle = "#e7ddc3";
+        topicLines.forEach((ln) => { ctx.fillText(ln, tx, y + 20); y += topicLH; });
+      }
+
+      /* 메달리온 (로마숫자) */
+      ctx.beginPath(); ctx.arc(medX, medY, medR, 0, Math.PI * 2);
+      ctx.fillStyle = c.rev ? "rgba(127,178,222,.14)" : "rgba(212,175,87,.16)"; ctx.fill();
+      ctx.strokeStyle = c.rev ? "#a9c0df" : goldGrad; ctx.lineWidth = 2.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(medX, medY, medR - 5, 0, Math.PI * 2);
+      ctx.strokeStyle = c.rev ? "rgba(169,192,223,.35)" : "rgba(212,175,87,.4)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.font = `600 ${compact ? 21 : (n === 1 ? 40 : 26)}px ${F_LATIN}`;
+      ctx.fillStyle = c.rev ? "#cfe0f4" : "#f3d991"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(card.roman, medX, medY + 2);
+      ctx.textBaseline = "alphabetic";
+    });
+
+
+    /* 종합 브리프 */
+    const by = briefTop;
+    drawDivider(by, 170);
+    centerText("종 합  리 딩  브 리 프", by + 38, `700 27px ${F_SERIF}`, "#f3d991");
+    const stats = `원소  불 ${b.elemCounts["불"]} · 물 ${b.elemCounts["물"]} · 공기 ${b.elemCounts["공기"]} · 흙 ${b.elemCounts["흙"]}    |    정방향 ${n - b.revCount} · 역방향 ${b.revCount}    |    시작 ${b.bandCounts["시작"]} · 전환 ${b.bandCounts["전환"]} · 성숙 ${b.bandCounts["성숙"]} · 완성 ${b.bandCounts["완성"]}`;
+    let sf = 22; ctx.font = `500 ${sf}px ${F_SANS}`;
+    while (ctx.measureText(stats).width > 900 && sf > 15) { sf -= 1; ctx.font = `500 ${sf}px ${F_SANS}`; }
+    centerText(stats, by + 76, `500 ${sf}px ${F_SANS}`, "#c9bfa3");
+
+    const shortSummary = `${b.elemSent} ${CLOSING[tp.id]}`;
+    ctx.font = `400 23px ${F_SANS}`;
+    const sl = fitLines(ctx, shortSummary, 880, 2);
+    ctx.fillStyle = "#e7ddc3"; ctx.textAlign = "center";
+    sl.forEach((ln, i) => ctx.fillText(ln, W / 2, by + 112 + i * 34));
+
+    /* 푸터: 고지 + 상담처 */
+    ctx.strokeStyle = "rgba(212,175,87,.3)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(120, 1196); ctx.lineTo(W - 120, 1196); ctx.stroke();
+
+    ctx.font = `400 19px ${F_SANS}`;
+    const footLines = fitLines(ctx, (settings.footer || "").trim() || DEFAULT_FOOTER, 840, 2);
+    ctx.fillStyle = "#a99f86"; ctx.textAlign = "center";
+    footLines.forEach((ln, i) => ctx.fillText(ln, W / 2, 1228 + i * 28));
+
+    const phone = (settings.phone || "").trim();
+    const email = (settings.email || "").trim();
+    if (phone || email) {
+      const line = [phone ? `상담 ${phone}` : "", email].filter(Boolean).join("  ·  ");
+      let cf = 22; ctx.font = `600 ${cf}px ${F_SANS}`;
+      while (ctx.measureText(line).width > 860 && cf > 15) { cf -= 1; ctx.font = `600 ${cf}px ${F_SANS}`; }
+      ctx.fillStyle = "#f3d991"; ctx.fillText(line, W / 2, 1288);
+    } else {
+      centerText("✦", 1286, `600 20px ${F_SANS}`, "#d4af57");
+    }
+
+    try { return canvas.toDataURL("image/png"); } catch (e) { return null; }
+  }
+
+  function updateSaveImage() {
+    if (!current) return;
+    try {
+      const url = buildSummaryCanvas();
+      if (!url) { el.saveImgBtn.removeAttribute("href"); return; }
+      el.saveImgBtn.href = url;
+      const d = new Date(current.savedAt);
+      el.saveImgBtn.download = `tarot-reading-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.png`;
+    } catch (e) { /* 이미지 생성 실패 시에도 리딩은 그대로 */ }
+  }
+
+  /* ---------- 최근 리딩 기록 (항목별 개별 키) ---------- */
+  const HIST_PREFIX = "tarot.v1.history.";
+  const HIST_MAX = 10;
+
+  function snapshotOf(cur) {
+    return {
+      v: 1, id: cur.id, savedAt: cur.savedAt,
+      question: cur.question || "", topic: cur.topic, spreadId: cur.spreadId,
+      cards: cur.cards.map((c) => ({ id: c.cardId, rev: !!c.rev }))
+    };
+  }
+  function loadHistoryItems() {
+    const out = [];
+    LS.keys().forEach((k) => {
+      if (!k.startsWith(HIST_PREFIX)) return;
+      try {
+        const o = JSON.parse(LS.get(k));
+        if (o && typeof o === "object" && Array.isArray(o.cards) && o.cards.length && o.cards.every((c) => CARDS[c.id])) out.push(o);
+      } catch (e) { /* 깨진 항목은 건너뜀 */ }
+    });
+    out.sort((a, b) => String(b.savedAt || "").localeCompare(String(a.savedAt || "")));
+    return out;
+  }
+  function saveHistory(snap) {
+    LS.set(HIST_PREFIX + snap.id, JSON.stringify(snap));
+    const items = loadHistoryItems();
+    items.slice(HIST_MAX).forEach((it) => LS.remove(HIST_PREFIX + it.id));
+  }
+  function renderHistory() {
+    const items = loadHistoryItems();
+    el.historyCount.textContent = String(items.length);
+    if (!items.length) {
+      el.historyList.innerHTML = '<p class="history-empty">아직 저장된 리딩이 없습니다.<br>첫 리딩을 시작해 보세요.</p>';
+      return;
+    }
+    el.historyList.innerHTML = items.map((it) => {
+      const sp = getSpread(it.spreadId);
+      const tp = getTopic(it.topic);
+      const names = it.cards.map((c) => `${CARDS[c.id].ko}${c.rev ? "(역)" : ""}`).join(" · ");
+      const q = it.question ? `<span class="history-q">“${esc(it.question)}”</span>` : "";
+      return `<div class="history-item" data-id="${esc(it.id)}">
+        <button type="button" class="history-open" data-action="open" data-id="${esc(it.id)}" aria-label="${esc(fmtDate(it.savedAt))} ${esc(sp.name)} ${esc(tp.label)} 리딩 열어보기">
+          <span class="history-when">${esc(fmtDate(it.savedAt))}<span class="htopic">· ${esc(tp.label)} · ${esc(sp.name)}</span></span>
+          <span class="history-cards">${esc(names)}</span>
+          ${q}
+        </button>
+        <button type="button" class="history-del" data-action="del" data-id="${esc(it.id)}" aria-label="${esc(fmtDate(it.savedAt))} 기록 삭제">삭제</button>
+      </div>`;
+    }).join("");
+  }
+  function openHistory(id) {
+    const raw = LS.get(HIST_PREFIX + id);
+    if (!raw) { toast("기록을 찾을 수 없습니다."); renderHistory(); return; }
+    let snap;
+    try { snap = JSON.parse(raw); } catch (e) { return; }
+    const sp = getSpread(snap.spreadId);
+    current = {
+      id: snap.id,
+      savedAt: snap.savedAt,
+      question: snap.question || "",
+      topic: getTopic(snap.topic).id,
+      spreadId: sp.id,
+      cards: snap.cards.map((c) => ({ cardId: c.id, rev: !!c.rev, flipped: true })),
+      fromHistory: true,
+      savedId: snap.id
+    };
+    renderedSet = new Set();
+    renderReading();
+    showView("reading");
+  }
+
+  /* ---------- 설정 시트 ---------- */
+  function syncSettingsInputs() {
+    SETTINGS_FIELDS.forEach(([k, id]) => { const node = $(id); if (node) node.value = settings[k] || ""; });
+  }
+  function renderCTA() {
+    const title = (settings.ctaTitle || "").trim() || DEFAULTS.ctaTitle;
+    const desc = (settings.ctaDesc || "").trim();
+    el.ctaTitle.textContent = title;
+    el.ctaTitle.hidden = !title;
+    el.ctaDesc.textContent = desc;
+    el.ctaDesc.hidden = !desc;
+
+    const phone = (settings.phone || "").trim();
+    const email = (settings.email || "").trim();
+    const url = safeHttpUrl(settings.url);
+    const actions = [];
+    if (phone) {
+      const tel = phone.replace(/[^\d+]/g, "");
+      actions.push(`<a class="btn btn-gold" href="tel:${esc(tel)}"><span>전화 문의하기</span><small>${esc(phone)}</small></a>`);
+    }
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      actions.push(`<a class="btn ${phone ? "btn-outline" : "btn-gold"}" href="mailto:${esc(email)}"><span>이메일·상담 문의</span><small>${esc(email)}</small></a>`);
+    }
+    if (url) {
+      actions.push(`<a class="btn ${phone || email ? "btn-outline" : "btn-gold"}" href="${esc(url)}" target="_blank" rel="noopener"><span>온라인 상담 열기</span><small>${esc(shortUrl(url))}</small></a>`);
+    }
+    el.ctaActions.innerHTML = actions.join("");
+    el.ctaActions.hidden = actions.length === 0;
+    el.ctaEmpty.hidden = actions.length > 0;
+  }
+  function applySettings() {
+    const brand = (settings.brand || "").trim() || DEFAULTS.brand;
+    const mode = settings.mode === "general" ? "general" : "jp";
+    document.body.dataset.mode = mode;
+    el.brandSmall.textContent = brand;
+    el.brandHero.textContent = brand;
+    document.title = brand;
+    const copy = HERO_COPY[mode];
+    if (el.heroHook) el.heroHook.textContent = copy.hook;
+    if (el.heroSub) el.heroSub.textContent = copy.sub;
+    if (el.heroLine) el.heroLine.textContent = copy.line;
+    if (el.presetJP && el.presetGeneral) {
+      el.presetJP.classList.toggle("is-active", mode === "jp");
+      el.presetGeneral.classList.toggle("is-active", mode === "general");
+      el.presetJP.setAttribute("aria-pressed", String(mode === "jp"));
+      el.presetGeneral.setAttribute("aria-pressed", String(mode === "general"));
+    }
+    el.footerNote.textContent = (settings.footer || "").trim() || DEFAULT_FOOTER;
+    renderCTA();
+  }
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    if (!p) return;
+    Object.keys(SET_KEYS).forEach((k) => { settings[k] = p[k]; persistSetting(k); });
+    syncSettingsInputs();
+    applySettings();
+    toast(name === "jp" ? "JP스튜디오 제안메일용 프리셋을 적용했습니다." : "일반 고객용(중립) 프리셋으로 전환했습니다.");
+  }
+  function resetSettings() {
+    Object.keys(SET_KEYS).forEach((k) => { settings[k] = DEFAULTS[k]; LS.remove(SET_KEYS[k]); });
+    syncSettingsInputs();
+    applySettings();
+    toast("기본값으로 되돌렸습니다.");
+  }
+  let lastFocusBeforeSheet = null;
+  function openSheet() {
+    syncSettingsInputs();
+    lastFocusBeforeSheet = document.activeElement;
+    el.settingsBackdrop.hidden = false;
+    el.settingsSheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    el.closeSettings.focus();
+  }
+  function closeSheet() {
+    el.settingsBackdrop.hidden = true;
+    el.settingsSheet.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocusBeforeSheet && lastFocusBeforeSheet.focus) lastFocusBeforeSheet.focus();
+  }
+
+  /* ---------- 복사 도우미 시트 (클립보드가 막힌 화면에서 손으로 선택·복사) ---------- */
+  function openCopySheet(text) {
+    el.copyArea.value = text;
+    el.copyBackdrop.hidden = false;
+    el.copySheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    try { el.copySheet.scrollTop = 0; } catch (e) { /* ignore */ }
+    el.copyClose.focus();
+  }
+  function closeCopySheet() {
+    el.copyBackdrop.hidden = true;
+    el.copySheet.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindEvents() {
+    el.topicChips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-topic]");
+      if (!b) return;
+      setup.topic = b.dataset.topic;
+      el.topicChips.querySelectorAll("[data-topic]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+      updateStartUI();
+    });
+    el.spreadList.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-spread]");
+      if (!b) return;
+      setup.spreadId = b.dataset.spread;
+      el.spreadList.querySelectorAll("[data-spread]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+      updateStartUI();
+    });
+    if (el.questionInput) el.questionInput.addEventListener("input", updateStartUI);
+    el.revToggle.addEventListener("click", () => {
+      setup.allowRev = !setup.allowRev;
+      el.revToggle.setAttribute("aria-checked", String(setup.allowRev));
+    });
+
+    el.startShuffle.addEventListener("click", startShuffle);
+    el.backToSetup.addEventListener("click", () => showView("setup"));
+
+    el.deck.addEventListener("click", onDeckClick);
+    el.reshuffle.addEventListener("click", reshuffleDeck);
+    el.confirmPick.addEventListener("click", confirmPick);
+
+    el.cardTable.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tcard");
+      if (!btn) return;
+      flipCard(Number(btn.dataset.i));
+    });
+    el.flipAll.addEventListener("click", flipAll);
+
+    el.copyBtn.addEventListener("click", async () => {
+      if (!current) return;
+      const text = buildCopyText();
+      const ok = await copyText(text);
+      if (ok) {
+        toast("리딩 결과를 복사했습니다. 카톡·문자에 붙여넣어 보세요.");
+      } else {
+        toast("복사가 어려워 텍스트 창을 열었습니다. 길게 눌러 복사해 주세요.");
+        openCopySheet(text);
+      }
+    });
+    el.copySheetBtn.addEventListener("click", () => { if (current) openCopySheet(buildCopyText()); });
+    el.copyClose.addEventListener("click", closeCopySheet);
+    el.copyDone.addEventListener("click", closeCopySheet);
+    el.copyBackdrop.addEventListener("click", closeCopySheet);
+    el.copySelectAll.addEventListener("click", () => {
+      try {
+        el.copyArea.focus();
+        el.copyArea.select();
+        el.copyArea.setSelectionRange(0, el.copyArea.value.length);
+        toast("전체 선택했습니다. 길게 눌러 복사해 주세요.");
+      } catch (e) { /* ignore */ }
+    });
+    el.saveImgBtn.addEventListener("click", (e) => {
+      if (!el.saveImgBtn.getAttribute("href") || el.saveImgBtn.getAttribute("href") === "#") {
+        e.preventDefault();
+        updateSaveImage();
+        toast("이미지를 준비하고 있습니다. 잠시 후 다시 눌러 주세요.");
+        return;
+      }
+      toast("결과 이미지를 저장하고 있습니다.");
+    });
+    el.resetBtn.addEventListener("click", goSetupFresh);
+    el.newReadingTop.addEventListener("click", goSetupFresh);
+
+    el.historyList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.action === "open") { openHistory(id); return; }
+      if (btn.dataset.action === "del") {
+        if (!btn.classList.contains("is-armed")) {
+          el.historyList.querySelectorAll(".history-del.is-armed").forEach((b) => { if (b !== btn) { b.classList.remove("is-armed"); b.textContent = "삭제"; } });
+          btn.classList.add("is-armed");
+          btn.textContent = "정말 삭제?";
+          clearTimeout(btn._timer);
+          btn._timer = setTimeout(() => { if (btn.isConnected) { btn.classList.remove("is-armed"); btn.textContent = "삭제"; } }, 3200);
+        } else {
+          LS.remove(HIST_PREFIX + id);
+          renderHistory();
+          toast("기록을 삭제했습니다.");
+        }
+      }
+    });
+
+    el.openSettings.addEventListener("click", openSheet);
+    el.closeSettings.addEventListener("click", closeSheet);
+    el.doneSettings.addEventListener("click", closeSheet);
+    el.settingsBackdrop.addEventListener("click", closeSheet);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!el.copySheet.hidden) closeCopySheet();
+      else if (!el.settingsSheet.hidden) closeSheet();
+    });
+
+    SETTINGS_FIELDS.forEach(([k, id]) => {
+      const input = $(id);
+      input.addEventListener("input", () => {
+        settings[k] = input.value;
+        persistSetting(k);
+        applySettings();
+      });
+    });
+    el.presetGeneral.addEventListener("click", () => applyPreset("general"));
+    el.presetJP.addEventListener("click", () => applyPreset("jp"));
+    el.resetSettings.addEventListener("click", resetSettings);
+
+    /* 메일 회신 링크: 앱 화면에서는 mailto 가 열리지 않을 수 있어, 주소를 토스트로도 알려 준다 */
+    const mailLink = document.querySelector('#offerCard a[href^="mailto:"]');
+    if (mailLink) mailLink.addEventListener("click", () => toast("메일 앱이 바로 열리지 않으면 uhcho0013@daum.net 으로 보내 주세요."));
+  }
+
+  function goSetupFresh() {
+    current = null;
+    renderedSet = new Set();
+    el.questionInput.value = "";
+    updateStartUI();
+    showView("setup");
+    renderHistory();
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    IDS.forEach((id) => { el[id] = $(id); });
+    el.viewSetup = el["view-setup"];
+    el.viewPick = el["view-pick"];
+    el.viewReading = el["view-reading"];
+    loadSettings();
+    renderTopicChips();
+    renderSpreadCards();
+    bindEvents();
+    applySettings();
+    updateStartUI();
+    renderHistory();
+    showView("setup");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
