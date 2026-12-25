@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f1d33">
+<title>JP스튜디오 한눈에 보기 | 홍보 쇼츠·1쪽 안내 PDF·QR 전단</title>
+<meta name="description" content="JP스튜디오 통합 링크 허브 — 병원·학원·요양시설·소상공인 홍보 쇼츠와 1쪽 안내 PDF를 하루 만에. 샘플 자료실, 10초 무료 새해 타로, 오픈 특가 안내(스타터 49,000원 · 월 관리형 149,000원 · 2027-01-15까지).">
+<meta property="og:title" content="JP스튜디오 한눈에 보기">
+<meta property="og:description" content="홍보 쇼츠 + 1쪽 안내 PDF + QR 전단, 하루 만에. 오픈 특가 2027-01-15까지.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #10203a;
+    --ink-2: #33455f;
+    --muted: #5d6c82;
+    --line: #dfe5ee;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --navy-1: #0f1d33;
+    --navy-2: #1c3559;
+    --blue: #1e56c9;
+    --blue-soft: #e9f0ff;
+    --gold: #b9791a;
+    --gold-bg: #fff4dc;
+    --gold-line: #f0cf8c;
+    --red: #c2372c;
+    --radius: 18px;
+    --sans: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 430px; margin: 0 auto; padding: 0 0 40px; }
+
+  /* ── 헤더 ── */
+  header.hero {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(212,175,87,.20) 0%, rgba(212,175,87,0) 55%),
+      linear-gradient(160deg, var(--navy-1) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 30px 22px 26px;
+    border-radius: 0 0 26px 26px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    background: linear-gradient(145deg, #f3d991, #c7942f);
+    color: #17263f; font-weight: 800; font-size: 17px; letter-spacing: -0.5px;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+  .brand-sub { font-size: 12.5px; color: #c8d5e8; margin-top: 1px; }
+  .hero h1 {
+    margin: 18px 0 0; font-size: 25px; line-height: 1.35; letter-spacing: -0.6px; font-weight: 800;
+  }
+  .hero h1 em { font-style: normal; color: #f3d991; }
+  .hero p { margin: 9px 0 0; font-size: 14.5px; color: #cfdaea; line-height: 1.62; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pill {
+    font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.20); color: #e7eef9;
+  }
+
+  main { padding: 18px 16px 0; display: grid; gap: 14px; }
+  section.card {
+    background: var(--card); border-radius: var(--radius); padding: 18px 16px;
+    box-shadow: 0 1px 2px rgba(16,32,58,.05), 0 6px 18px rgba(16,32,58,.06);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--blue); letter-spacing: 0.2px; margin-bottom: 10px;
+  }
+  .eyebrow::before { content: ""; width: 4px; height: 13px; border-radius: 2px; background: var(--blue); }
+  h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.4; letter-spacing: -0.4px; }
+
+  /* ── 링크 버튼 ── */
+  .linklist { display: grid; gap: 10px; }
+  a.btn {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    min-height: 58px; padding: 11px 14px; border-radius: 14px;
+    background: #f7f9fd; border: 1px solid var(--line); color: var(--ink);
+    transition: transform .06s ease, background .15s ease;
+  }
+  a.btn:active { transform: scale(.985); background: #eef2fa; }
+  a.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(30,86,201,.28); }
+  a.btn.primary .btn-sub { color: #d7e3ff; }
+  a.btn.primary:active { background: #1a4ab0; }
+  .ico {
+    width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center;
+    background: var(--blue-soft); font-size: 20px; line-height: 1;
+  }
+  a.btn.primary .ico { background: rgba(255,255,255,.18); }
+  .btn-txt { min-width: 0; flex: 1; }
+  .btn-title { display: block; font-size: 16px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.35; }
+  .btn-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .arrow { flex: none; color: #9aa8bc; font-size: 18px; line-height: 1; }
+  a.btn.primary .arrow { color: #fff; }
+
+  /* ── 가격 ── */
+  .offer-note {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--gold-bg); border: 1px solid var(--gold-line); color: #7a4f0d;
+    border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px;
+  }
+  .offer-note span:last-child { font-weight: 600; color: #8a6224; white-space: nowrap; }
+  .plan { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .plan + .plan { margin-top: 10px; }
+  .plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .plan-name { font-size: 16.5px; font-weight: 800; }
+  .plan-price { text-align: right; white-space: nowrap; }
+  .price-now { font-size: 21px; font-weight: 800; color: var(--red); letter-spacing: -0.4px; }
+  .price-was { display: block; font-size: 12.5px; color: #8a96a8; text-decoration: line-through; }
+  .plan-desc { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+  .badge-save {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red);
+    padding: 2px 7px; border-radius: 6px; margin-left: 4px; vertical-align: 1px;
+  }
+  .fine { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── 연락처 ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  a.contact {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 78px; border-radius: 14px; text-decoration: none; text-align: center;
+    background: #f7f9fd; border: 1px solid var(--line); color: var(--ink); padding: 10px 8px;
+  }
+  a.contact .ico { margin-bottom: 2px; }
+  .contact-label { font-size: 12px; color: var(--muted); }
+  .contact-value { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+  .account {
+    margin-top: 10px; border: 1px dashed var(--gold-line); background: #fffaf0; border-radius: 14px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .account-txt { flex: 1; min-width: 0; }
+  .account-label { font-size: 12px; color: #8a6224; }
+  .account-num { font-size: 17px; font-weight: 800; letter-spacing: 0.3px; color: #5c3d0a; }
+  .account-holder { font-size: 13px; color: #7a5a22; }
+  button.copy {
+    flex: none; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--gold-line); background: #fff; color: #7a4f0d;
+    border-radius: 10px; padding: 9px 11px; min-height: 40px;
+  }
+  button.copy:active { background: #fdecce; }
+
+  .case-line { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+  .case-line a { color: var(--blue); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(30,86,201,.3); }
+  footer.foot { text-align: center; padding: 20px 20px 0; color: #7f8ca0; font-size: 12px; line-height: 1.6; }
+  footer.foot strong { color: #5a6a80; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">JP</div>
+      <div>
+        <div class="brand-name">JP스튜디오</div>
+        <div class="brand-sub">소상공인·병원·학원·요양시설 홍보 파트너</div>
+      </div>
+    </div>
+    <h1>홍보 쇼츠 + 1쪽 안내 PDF + QR 전단,<br><em>하루 만에</em> 만들어 드립니다</h1>
+    <p>사진 5~10장과 안내 문구만 주시면, 30초 세로 홍보 쇼츠와 1쪽 안내 PDF를 하루 안에 완성해 드립니다.</p>
+    <div class="pills">
+      <span class="pill">병원·한의원</span>
+      <span class="pill">학원·기능교육</span>
+      <span class="pill">요양원·주간보호</span>
+      <span class="pill">공방·소상공인</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 바로가기 -->
+    <section class="card" aria-labelledby="t-links">
+      <div class="eyebrow">바로가기</div>
+      <h2 id="t-links">먼저 눈으로 확인해 보세요</h2>
+      <div class="linklist">
+        <a class="btn primary" href="https://uhcho0013-spec.github.io/Tarot/">
+          <span class="ico" aria-hidden="true">🎴</span>
+          <span class="btn-txt">
+            <span class="btn-title">10초 무료 새해 타로</span>
+            <span class="btn-sub">카드 한 장으로 2027년의 흐름과 기운을 가볍게</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1Np6bnVpUmz406bSWgXbX0izg8urUzEqI" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="btn-txt">
+            <span class="btn-title">샘플 자료실 (구글 드라이브)</span>
+            <span class="btn-sub">업종별 1쪽 안내 PDF·샘플 쇼츠 모음</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn" href="https://www.youtube.com/watch?v=dX1mupHP8Qc" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">▶️</span>
+          <span class="btn-txt">
+            <span class="btn-title">16:9 안내 영상</span>
+            <span class="btn-sub">JP스튜디오 서비스·요금 한눈에 보기</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn" href="https://www.youtube.com/shorts/C88XVHkhXT8" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">🎬</span>
+          <span class="btn-txt">
+            <span class="btn-title">대표 홍보 쇼츠</span>
+            <span class="btn-sub">30초 홍보 쇼츠 예시 영상</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 오픈 특가 -->
+    <section class="card" aria-labelledby="t-offer">
+      <div class="eyebrow">오픈 특가</div>
+      <h2 id="t-offer">2027-01-15까지 접수분</h2>
+      <div class="offer-note">
+        <span>🔥 오픈 기념 단기 할인</span>
+        <span>~ 2027. 1. 15.</span>
+      </div>
+      <div class="plan">
+        <div class="plan-head">
+          <span class="plan-name">스타터 패키지 <span class="badge-save">30%</span></span>
+          <span class="plan-price">
+            <span class="price-now">49,000원</span>
+            <span class="price-was">정가 70,000원</span>
+          </span>
+        </div>
+        <p class="plan-desc">30초 세로 홍보 쇼츠 1편 + 1쪽 안내 PDF + QR 전단 · 하루 완성</p>
+      </div>
+      <div class="plan">
+        <div class="plan-head">
+          <span class="plan-name">월 관리형 <span class="badge-save">25%</span></span>
+          <span class="plan-price">
+            <span class="price-now">149,000원</span>
+            <span class="price-was">정가 200,000원</span>
+          </span>
+        </div>
+        <p class="plan-desc">매월 홍보 쇼츠 4편 + 내용 수정 · 편당 37,250원</p>
+      </div>
+      <p class="fine">모든 가격은 부가세 포함입니다. 사진 5~10장과 안내 문구를 보내 주시면 바로 시작합니다.</p>
+    </section>
+
+    <!-- 제작 사례 -->
+    <section class="card" aria-labelledby="t-case">
+      <div class="eyebrow">제작 사례</div>
+      <p class="case-line">같은 방식으로 만든 채널 사례가 궁금하시면 <a href="https://www.youtube.com/@%EC%97%B0%EA%B8%88%EC%83%9D%ED%99%9C%EC%97%B0%EA%B5%AC%EC%86%8C-e9s" target="_blank" rel="noopener">연금생활연구소</a> 채널을 참고해 보세요.</p>
+    </section>
+
+    <!-- 문의 -->
+    <section class="card" aria-labelledby="t-contact">
+      <div class="eyebrow">문의·접수</div>
+      <h2 id="t-contact">편하게 연락 주세요</h2>
+      <div class="contact-grid">
+        <a class="contact" href="tel:010-4275-5586">
+          <span class="ico" aria-hidden="true">📞</span>
+          <span class="contact-label">전화</span>
+          <span class="contact-value">010-4275-5586</span>
+        </a>
+        <a class="contact" href="mailto:uhcho0013@daum.net">
+          <span class="ico" aria-hidden="true">✉️</span>
+          <span class="contact-label">이메일</span>
+          <span class="contact-value" style="font-size:13.5px">uhcho0013@daum.net</span>
+        </a>
+      </div>
+      <div class="account">
+        <div class="account-txt">
+          <div class="account-label">입금 계좌</div>
+          <div class="account-num" id="acct">우리은행 1002-342-337046</div>
+          <div class="account-holder">예금주 조언희</div>
+        </div>
+        <button class="copy" type="button" id="copyBtn" aria-label="계좌번호 복사">복사</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <strong>JP스튜디오</strong> · 홍보 쇼츠 · 1쪽 안내 PDF · QR 전단<br>
+    문의 010-4275-5586 · uhcho0013@daum.net
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var acct = document.getElementById('acct');
+    if (!btn || !acct) return;
+    btn.addEventListener('click', function () {
+      var text = '우리은행 1002-342-337046 (예금주 조언희)';
+      function done() { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = '복사'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

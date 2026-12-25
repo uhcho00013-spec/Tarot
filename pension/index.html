@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#173a63">
+<title>연금생활연구소 한눈에 보기 | 2027 연금 가계부·건보료 시뮬레이터</title>
+<meta name="description" content="연금생활연구소 통합 링크 허브 — 2027 연금 생활 가계부, 2027 부부 건보료 피부양자 시뮬레이터, 국민연금·기초연금·실손보험 쇼츠 모음.">
+<meta property="og:title" content="연금생활연구소 한눈에 보기">
+<meta property="og:description" content="2027 국민연금·기초연금·건보료 피부양자, 어렵지 않게 정리해 드립니다.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #13253d;
+    --ink-2: #344862;
+    --muted: #61748c;
+    --line: #e3dfd2;
+    --paper: #faf7ef;
+    --card: #ffffff;
+    --navy-1: #173a63;
+    --navy-2: #24548c;
+    --gold: #a8741c;
+    --gold-hi: #f3d991;
+    --red: #be3a2b;
+    --red-bg: #fdeeea;
+    --radius: 20px;
+    --sans: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 430px; margin: 0 auto; padding: 0 0 36px; }
+
+  header.hero {
+    background:
+      radial-gradient(110% 85% at 100% 0%, rgba(243,217,145,.22) 0%, rgba(243,217,145,0) 55%),
+      linear-gradient(160deg, var(--navy-1) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 30px 22px 28px;
+    border-radius: 0 0 28px 28px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 13px; flex: none;
+    background: linear-gradient(145deg, #f3d991, #c7942f);
+    color: #17304f; font-weight: 800; font-size: 20px;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+  .brand-sub { font-size: 13px; color: #c9d8ea; margin-top: 2px; }
+  .hero h1 { margin: 18px 0 0; font-size: 26px; line-height: 1.4; letter-spacing: -0.7px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--gold-hi); }
+  .hero p { margin: 10px 0 0; font-size: 15.5px; color: #d3dfee; line-height: 1.62; }
+
+  main { padding: 18px 16px 0; display: grid; gap: 15px; }
+  section.card {
+    background: var(--card); border-radius: var(--radius); padding: 20px 17px;
+    box-shadow: 0 1px 2px rgba(19,37,61,.05), 0 6px 18px rgba(19,37,61,.06);
+    border: 1px solid rgba(227,223,210,.9);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 800; color: var(--navy-1); letter-spacing: 0.2px; margin-bottom: 10px;
+  }
+  .eyebrow::before { content: ""; width: 5px; height: 15px; border-radius: 3px; background: var(--gold); }
+  h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.4; letter-spacing: -0.5px; }
+
+  /* ── 상품 카드 ── */
+  .product { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 15px; background: #fffdf8; }
+  .product + .product { margin-top: 12px; }
+  .prod-tag {
+    display: inline-block; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--navy-1);
+    padding: 3px 9px; border-radius: 7px; margin-bottom: 8px;
+  }
+  .prod-title { margin: 0; font-size: 19px; line-height: 1.4; letter-spacing: -0.4px; }
+  .prod-desc { margin: 7px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+  .price-row { margin-top: 11px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; }
+  .price-main { font-size: 22px; font-weight: 800; color: var(--red); letter-spacing: -0.4px; }
+  .price-cap { font-size: 13.5px; color: var(--muted); }
+  .tiers { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-2); }
+  .tiers li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px dashed #e7e1d2; }
+  .tiers li:first-child { border-top: 0; }
+  .tiers b { color: var(--ink); }
+  a.buy {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 13px; min-height: 56px; padding: 12px 16px; border-radius: 14px;
+    background: var(--red); color: #fff; text-decoration: none;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.2px;
+    box-shadow: 0 6px 16px rgba(190,58,43,.26);
+  }
+  a.buy:active { background: #a23124; }
+  a.buy .arrow { font-size: 19px; }
+
+  /* ── 링크 버튼 ── */
+  .linklist { display: grid; gap: 10px; }
+  a.btn {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    min-height: 64px; padding: 11px 14px; border-radius: 14px;
+    background: #f6f8fc; border: 1px solid var(--line); color: var(--ink);
+  }
+  a.btn:active { background: #edf1f8; }
+  .ico {
+    width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: #e7eef9; font-size: 20px; line-height: 1;
+  }
+  .btn-txt { min-width: 0; flex: 1; }
+  .btn-title { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.35; }
+  .btn-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .arrow { flex: none; color: #96a5b9; font-size: 19px; line-height: 1; }
+
+  /* ── 하단 배지 ── */
+  .made-by {
+    text-align: center; padding: 6px 18px 0; font-size: 12.5px; color: #7b8798; line-height: 1.6;
+  }
+  .made-by a { color: #5b6c82; font-weight: 700; text-decoration: none; border-bottom: 1px solid #c9d1dc; }
+  footer.foot { text-align: center; padding: 14px 20px 0; color: #8994a3; font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">연</div>
+      <div>
+        <div class="brand-name">연금생활연구소</div>
+        <div class="brand-sub">국민연금·건강보험·노후 생활, 쉽게 풀어 드립니다</div>
+      </div>
+    </div>
+    <h1>2027년, 받을 돈과<br><em>낼 돈</em>을 한눈에</h1>
+    <p>국민연금·기초연금 입금일, 건보료 피부양자 기준, 5070 인생 2막의 생활 정보를 큰글씨로 정리합니다.</p>
+  </header>
+
+  <main>
+
+    <!-- 안내 영상 -->
+    <section class="card" aria-labelledby="t-video">
+      <div class="eyebrow">먼저 보기</div>
+      <h2 id="t-video">3분이면 전체가 보입니다</h2>
+      <div class="linklist">
+        <a class="btn" href="https://www.youtube.com/watch?v=YjBwioYW8eQ" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">▶️</span>
+          <span class="btn-txt">
+            <span class="btn-title">16:9 안내 영상</span>
+            <span class="btn-sub">연금생활연구소 상품·채널 한눈에 보기</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1호 -->
+    <section class="card" aria-labelledby="t-p1">
+      <div class="eyebrow">1호 상품 · 50% 할인</div>
+      <div class="product">
+        <span class="prod-tag">2027 연금 생활 가계부</span>
+        <h2 id="t-p1" class="prod-title">「2027 연금 생활 가계부」</h2>
+        <p class="prod-desc">매달 들어오는 연금과 나가는 생활비를 한 장에 정리하는 엑셀 가계부 + A4 20쪽 큰글씨 인쇄용 PDF</p>
+        <div class="price-row">
+          <span class="price-main">4,500원부터</span>
+          <span class="price-cap">전 옵션 50% 할인 중</span>
+        </div>
+        <ul class="tiers">
+          <li><span>라이트</span><span><b>4,500원</b> <s style="color:#9aa5b4">9,000원</s></span></li>
+          <li><span>스탠다드</span><span><b>9,500원</b> <s style="color:#9aa5b4">19,000원</s></span></li>
+          <li><span>프리미엄</span><span><b>14,500원</b> <s style="color:#9aa5b4">29,000원</s></span></li>
+        </ul>
+        <a class="buy" href="https://www.groble.im/products/nhftPJ" target="_blank" rel="noopener">
+          그로블에서 구매하기 <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <!-- 2호 -->
+      <div class="product">
+        <span class="prod-tag">2027 부부 건보료 피부양자 시뮬레이터</span>
+        <h2 class="prod-title">「2027 부부 건보료 피부양자 시뮬레이터 + 절세가이드」</h2>
+        <p class="prod-desc">2027년 건보료율 7.19%, 금융소득 1,000만 원 초과 시 전액 합산 기준을 반영한 19개 시나리오 시뮬레이터 + A4 8쪽 PDF</p>
+        <div class="price-row">
+          <span class="price-main">4,500원부터</span>
+          <span class="price-cap">전 옵션 50% 할인 중</span>
+        </div>
+        <ul class="tiers">
+          <li><span>PDF만</span><span><b>4,500원</b></span></li>
+          <li><span>단품</span><span><b>9,500원</b></span></li>
+          <li><span>1+2호 합본</span><span><b>14,500원</b></span></li>
+        </ul>
+        <a class="buy" href="https://www.groble.im/products/WsU5vT" target="_blank" rel="noopener">
+          그로블에서 구매하기 <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 쇼츠 -->
+    <section class="card" aria-labelledby="t-shorts">
+      <div class="eyebrow">짧고 쉬운 영상</div>
+      <h2 id="t-shorts">쇼츠 3편</h2>
+      <div class="linklist">
+        <a class="btn" href="https://www.youtube.com/shorts/RzsLv0KLaCc" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">①</span>
+          <span class="btn-txt">
+            <span class="btn-title">2027년 국민연금·기초연금, 25일에 안 들어오는 4개월</span>
+            <span class="btn-sub">입금일이 밀리는 달을 미리 확인하세요</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn" href="https://www.youtube.com/shorts/1hIzoE6Lz_o" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">②</span>
+          <span class="btn-txt">
+            <span class="btn-title">병원비·약값, 실손보험 청구 놓치지 않는 법</span>
+            <span class="btn-sub">청구 기간과 서류를 30초에 정리</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="btn" href="https://www.youtube.com/shorts/hX_uCBzA2eQ" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">③</span>
+          <span class="btn-txt">
+            <span class="btn-title">건보료 피부양자 시뮬레이터</span>
+            <span class="btn-sub">부부 합산으로 달라지는 건보료, 미리 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="made-by">
+    이 채널의 영상·PDF는 <a href="https://www.youtube.com/@JP%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">JP스튜디오</a> 방식으로 제작됩니다
+  </p>
+  <footer class="foot">
+    연금생활연구소 · 2027 국민연금 · 기초연금 · 건보료 피부양자 · 연금 가계부 · 5070 인생 2막
+  </footer>
+</div>
+</body>
+</html>
